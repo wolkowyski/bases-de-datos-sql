@@ -31,28 +31,28 @@ $R_1$ tiene $N_1$ tuplas, $R_2$ tiene $N_2$, y $N_2 > N_1 > 0$.
 Las consignas son las mismas que las de la unidad 5 ([`sql/proveedores`](../sql/proveedores/consultas)).
 
 1. Nombres de proveedores con alguna parte roja.
-   $$\pi_{sname}\big(Proveedores \bowtie (Catalog \bowtie \sigma_{color='roja'}(Parts))\big)$$
+   $$\pi_{sname}\big(Proveedores \bowtie (Catalog \bowtie \sigma_{color=\text{'roja'}}(Parts))\big)$$
 2. Proveedores con alguna parte roja o verde.
-   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color='roja' \lor color='verde'}(Parts)\big)$$
+   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'} \lor color=\text{'verde'}}(Parts)\big)$$
 3. Proveedores con alguna parte roja o que viven en la dirección pedida.
-   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color='roja'}(Parts)\big) \cup \pi_{sid}\big(\sigma_{address='221\ Packer\ Street'}(Proveedores)\big)$$
+   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'}}(Parts)\big) \cup \pi_{sid}\big(\sigma_{address=\text{'221 Packer Street'}}(Proveedores)\big)$$
 4. Proveedores con alguna parte roja **y** alguna verde. La proyección va antes de la intersección: si se intersecaran las tuplas completas, una fila roja nunca sería igual a una verde.
-   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color='roja'}(Parts)\big) \cap \pi_{sid}\big(Catalog \bowtie \sigma_{color='verde'}(Parts)\big)$$
+   $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'}}(Parts)\big) \cap \pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'verde'}}(Parts)\big)$$
 5. Proveedores que proveen **todas** las partes. Es una división.
    $$\pi_{sid,pid}(Catalog) \div \pi_{pid}(Parts)$$
 6. Proveedores que proveen todas las partes rojas.
-   $$\pi_{sid,pid}(Catalog) \div \pi_{pid}\big(\sigma_{color='roja'}(Parts)\big)$$
+   $$\pi_{sid,pid}(Catalog) \div \pi_{pid}\big(\sigma_{color=\text{'roja'}}(Parts)\big)$$
 7. Proveedores que proveen todas las partes que son rojas o verdes. ➕ **agregado**: en la carpeta hay un ejercicio "7" que en realidad resuelve el 8.
-   $$\pi_{sid,pid}(Catalog) \div \pi_{pid}\big(\sigma_{color='roja' \lor color='verde'}(Parts)\big)$$
+   $$\pi_{sid,pid}(Catalog) \div \pi_{pid}\big(\sigma_{color=\text{'roja'} \lor color=\text{'verde'}}(Parts)\big)$$
 8. Proveedores que proveen todas las rojas **o** todas las verdes. Son dos divisiones separadas.
-   $$\big(\pi_{sid,pid}(Catalog) \div \pi_{pid}(\sigma_{color='roja'}(Parts))\big) \cup \big(\pi_{sid,pid}(Catalog) \div \pi_{pid}(\sigma_{color='verde'}(Parts))\big)$$
+   $$\big(\pi_{sid,pid}(Catalog) \div \pi_{pid}(\sigma_{color=\text{'roja'}}(Parts))\big) \cup \big(\pi_{sid,pid}(Catalog) \div \pi_{pid}(\sigma_{color=\text{'verde'}}(Parts))\big)$$
 9. Pares de proveedores donde el primero cobra más que el segundo por alguna parte. Se renombra el catálogo para cruzarlo consigo mismo.
    $$C_1 \leftarrow \rho_{(sid_1,\ pid_1,\ cost_1)}(Catalog) \qquad C_2 \leftarrow \rho_{(sid_2,\ pid_2,\ cost_2)}(Catalog)$$
    $$\pi_{sid_1, sid_2}\big(C_1 \bowtie_{pid_1 = pid_2 \ \land\ cost_1 > cost_2} C_2\big)$$
 10. Partes provistas por al menos dos proveedores distintos.
     $$\pi_{pid_1}\big(C_1 \bowtie_{pid_1 = pid_2 \ \land\ sid_1 \neq sid_2} C_2\big)$$
 11. Partes más caras de Yosemite Sham. ✏️ **corregido**: la entrega devolvía *todas* las partes de ese proveedor. El álgebra relacional no tiene `MAX`, pero "la más cara" equivale a "ninguna otra parte del mismo proveedor cuesta más":
-    $$Y \leftarrow \pi_{pid,cost}\big(Catalog \bowtie \sigma_{sname='Yosemite\ Sham'}(Proveedores)\big)$$
+    $$Y \leftarrow \pi_{pid,cost}\big(Catalog \bowtie \sigma_{sname=\text{'Yosemite Sham'}}(Proveedores)\big)$$
     $$\pi_{pid}(Y) - \pi_{pid_1}\big(\rho_{(pid_1,\ cost_1)}(Y) \bowtie_{cost_1 < cost_2} \rho_{(pid_2,\ cost_2)}(Y)\big)$$
 12. Partes que todos los proveedores venden a menos de 200.
     $$\pi_{pid,sid}\big(\sigma_{cost<200}(Catalog)\big) \div \pi_{sid}(Proveedores)$$
@@ -72,18 +72,18 @@ Las cinco consultas del libro filtran partes rojas (y verdes) y precios menores 
 Las consignas son las mismas que las de la unidad 5 ([`sql/vuelos`](../sql/vuelos/consultas)).
 
 1. Pilotos certificados para algún Boeing.
-   $$\pi_{eid}\big(\sigma_{aname='Boeing'}(Avi\acute{o}n) \bowtie Certificados\big)$$
+   $$\pi_{eid}\big(\sigma_{aname=\text{'Boeing'}}(Avi\acute{o}n) \bowtie Certificados\big)$$
 2. Sus nombres.
-   $$\pi_{ename}\big(\sigma_{aname='Boeing'}(Avi\acute{o}n) \bowtie Certificados \bowtie Empleados\big)$$
+   $$\pi_{ename}\big(\sigma_{aname=\text{'Boeing'}}(Avi\acute{o}n) \bowtie Certificados \bowtie Empleados\big)$$
 3. Aviones que pueden volar sin escalas de Bonn a Madras.
-   $$A \leftarrow \sigma_{from='Bonn' \ \land\ to='Madras'}(Vuelos)$$
+   $$A \leftarrow \sigma_{from=\text{'Bonn'} \ \land\ to=\text{'Madras'}}(Vuelos)$$
    $$\pi_{aid}\big(Avi\acute{o}n \bowtie_{cruisingrange \geq distance} A\big)$$
 4. Vuelos que puede pilotear **cada** piloto que gana más de 100.000. ✏️ **corregido**: la entrega dividía por todos los empleados que ganan más de 100.000, sin importar si son pilotos. Basta un empleado bien pago que no sea piloto (en los datos de prueba, Diego) para que el resultado quede vacío. El divisor tienen que ser solo los pilotos.
    $$A \leftarrow \pi_{eid}\big(\sigma_{salary>100000}(Empleados)\big) \cap \pi_{eid}(Certificados)$$
    $$B \leftarrow Vuelos \bowtie_{distance \leq cruisingrange} Avi\acute{o}n$$
    $$\pi_{flno,eid}(B \bowtie Certificados) \div A$$
 5. Pilotos que vuelan aviones de más de 3000 de autonomía pero no están certificados para ningún Boeing.
-   $$B \leftarrow \pi_{eid}\big(Certificados \bowtie \sigma_{cruisingrange>3000}(Avi\acute{o}n)\big) \qquad D \leftarrow \pi_{eid}\big(Certificados \bowtie \sigma_{aname='Boeing'}(Avi\acute{o}n)\big)$$
+   $$B \leftarrow \pi_{eid}\big(Certificados \bowtie \sigma_{cruisingrange>3000}(Avi\acute{o}n)\big) \qquad D \leftarrow \pi_{eid}\big(Certificados \bowtie \sigma_{aname=\text{'Boeing'}}(Avi\acute{o}n)\big)$$
    $$\pi_{ename}\big((B - D) \bowtie Empleados\big)$$
 6. Empleados con el sueldo más alto: todos menos los que ganan menos que alguien.
    $$E_1 \leftarrow \rho_{(eid_1,\ ename_1,\ sal_1)}(Empleados) \qquad E_2 \leftarrow \rho_{(eid_2,\ ename_2,\ sal_2)}(Empleados)$$
