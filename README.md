@@ -1,6 +1,6 @@
 # Bases de Datos · Guía de SQL y álgebra relacional
 
-[![SQL](https://img.shields.io/badge/SQL-PostgreSQL%2017%20%2B%20SQLite-336791?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![SQL](https://img.shields.io/badge/SQL-PostgreSQL%2017%20%C2%B7%2019%20%2B%20SQLite-336791?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Tests](https://github.com/wolkowyski/bases-de-datos-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/wolkowyski/bases-de-datos-sql/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -11,7 +11,7 @@ Este repositorio contiene:
 - Las **39 consultas** de la guía de SQL. Corren sobre esquemas con datos de prueba, en **SQLite y PostgreSQL**, y cada resultado se compara con uno calculado a mano.
 - Las soluciones de **álgebra relacional**, programadas en Python. Los tests comprueban que dan el mismo resultado que las consultas SQL equivalentes.
 
-**Grupo 20:** Ulises Benjamín Aguirre · Gustavo Félix Fernández Calvi · Lautaro Adrián Gómez Basto · Guillermo Claudio Emmanuel Husak · José Andrés Markiewicz · Braian Leonel Wolkowyski
+Trabajo del **Grupo 20**, del que formé parte (Braian Wolkowyski).
 
 📄 [Guía de SQL (consigna)](doc/consigna/Guia_TP_SQL.pdf) · 🧮 [Álgebra relacional transcripta](doc/unidad-4-algebra-relacional.md)
 
@@ -187,17 +187,27 @@ En `Vuelos`, las columnas `from` y `to` son palabras reservadas de SQL, así que
 
    Cada archivo explica sus casos en un comentario al principio.
 2. **Resultado esperado calculado a mano**, en [`tests/esperado.py`](tests/esperado.py), sin mirar las consultas.
-3. **Cada consulta corre en SQLite y en PostgreSQL 17**, que es el motor del CI. Se compara como multiconjunto, así que si una consulta devuelve una fila repetida, el test falla.
-4. **El álgebra relacional da lo mismo.** Las 20 expresiones de la unidad 4 se evalúan sobre los mismos datos con un [evaluador propio](algebra/relacional.py) (σ, π, ρ, ⋈, ×, ∪, ∩, − y ÷), y se comparan con el mismo resultado esperado.
+3. **Cada consulta corre en SQLite y en PostgreSQL.** El CI prueba PostgreSQL 19 (con Python 3.15) y PostgreSQL 17 (con Python 3.10, el mínimo). Se compara como multiconjunto, así que si una consulta devuelve una fila repetida, el test falla.
+4. **El álgebra relacional da lo mismo.** Las 20 expresiones de la unidad 4 (proveedores y vuelos) se evalúan sobre los mismos datos con un [evaluador propio](algebra/relacional.py) (σ, π, ρ, ⋈, ×, ∪, ∩, − y ÷), y se comparan con el mismo resultado esperado.
+
+```mermaid
+flowchart LR
+    D[("datos.sql<br/>casos borde")] --> S["consultas SQL<br/>SQLite y PostgreSQL"]
+    D --> A["álgebra relacional<br/>evaluador en Python"]
+    E["tests/esperado.py<br/>calculado a mano"]
+    S -- "¿mismo multiconjunto?" --> E
+    A -- "¿mismo conjunto?" --> E
+```
 
 Ninguno de esos tres caminos (cálculo a mano, SQL y álgebra) depende de los otros, y los tres coinciden. También comprobé que los tests fallan con las cinco consultas de la entrega que tenían errores.
 
 ```bash
 pip install -r requirements-test.txt
 python -m pytest                     # solo SQLite
+pip install ruff==0.17.6 && ruff check .   # lint, igual que el CI
 
 # También en PostgreSQL:
-docker run -d --rm --name bd -e POSTGRES_PASSWORD=bd -p 5432:5432 postgres:17
+docker run -d --rm --name bd -e POSTGRES_PASSWORD=bd -p 5432:5432 postgres:19
 PG_DSN=postgresql://postgres:bd@localhost:5432/postgres python -m pytest
 ```
 
@@ -265,6 +275,14 @@ tests/                resultados esperados y tests (pytest)
 motor.py              carga los esquemas y corre las consultas en SQLite
 consultar.py          herramienta de consola
 ```
+
+## Límites
+
+- **El álgebra no cubre toda la guía.** Las 20 expresiones son las de la unidad 4, sobre los esquemas de proveedores y vuelos. Las consultas de universidad y empresa, y las de vuelos con agregaciones (`COUNT`, `SUM`, `MAX`), se comprueban solo contra el resultado calculado a mano: el álgebra relacional básica no tiene agregación.
+- **Datos chicos a propósito.** Cada tabla tiene pocas filas, elegidas para los casos borde. Sirven para comprobar que las consultas son correctas, no para medir rendimiento ni comparar planes de ejecución.
+- **Dos motores.** Las consultas se prueban en SQLite y PostgreSQL. No se probaron en otros motores. Por ejemplo, MySQL solo acepta las comillas dobles de `"from"` y `"to"` si se activa el modo `ANSI_QUOTES`.
+- **El evaluador es didáctico.** Trabaja con conjuntos en memoria y evalúa las expresiones tal como están escritas, sin optimizarlas.
+- **Los diagramas entidad-relación son imágenes.** Están en el PDF de la entrega (y dos en `capturas/`); no hay un esquema SQL derivado de ellos ni nada que los compruebe automáticamente.
 
 ## Licencia
 
