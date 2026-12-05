@@ -21,14 +21,21 @@ def sort_key(row: tuple) -> tuple:
                  for v in map(motor.normalize, row))
 
 
+def count_rows(n: int) -> str:
+    return f"{n} {'fila' if n == 1 else 'filas'}"
+
+
 def table(columns: list[str], rows: list[tuple]) -> str:
     cells = [[str(motor.normalize(v)) for v in r] for r in sorted(rows, key=sort_key)]
     widths = [max([len(c)] + [len(r[i]) for r in cells]) for i, c in enumerate(columns)]
     line = "-+-".join("-" * w for w in widths)
-    fmt = lambda vals: " | ".join(v.ljust(w) for v, w in zip(vals, widths)).rstrip()
+
+    def fmt(vals: list[str]) -> str:
+        return " | ".join(v.ljust(w) for v, w in zip(vals, widths)).rstrip()
+
     out = [fmt(columns), line] + [fmt(r) for r in cells]
-    out.append(f"({len(rows)} {'fila' if len(rows) == 1 else 'filas'})")
-    return "\n".join(" " + l for l in out)
+    out.append(f"({count_rows(len(rows))})")
+    return "\n".join(" " + text for text in out)
 
 
 def show(key: str) -> None:
@@ -42,7 +49,7 @@ def show(key: str) -> None:
         rel = SOLUTIONS[key](db)
         same = {tuple(map(motor.normalize, r)) for r in rows} == \
                {tuple(map(motor.normalize, r)) for r in rel.rows}
-        print(f"\n Álgebra relacional (unidad 4): {len(rel)} filas, "
+        print(f"\n Álgebra relacional (unidad 4): {count_rows(len(rel))}, "
               f"{'igual que SQL' if same else 'DISTINTO de SQL'}")
     print()
 
