@@ -1,3 +1,4 @@
 # Versiones fijas para que los tests sean reproducibles; Dependabot las actualiza.
 pytest==9.2.0
 psycopg[binary]==3.3.9
+ruff==0.17.6
