@@ -2,11 +2,11 @@
 
 <img src="docs/img/logo.svg" alt="Logo: el signo de la división hecho con las formas de un diagrama entidad-relación. La barra es una entidad llamada SQL y los dos puntos son sus atributos" width="170">
 
-# Bases de Datos: SQL y álgebra
+# Bases de Datos: trabajos prácticos resueltos
 
-**39 consultas SQL que dan el resultado calculado a mano, en SQLite y en PostgreSQL.**
+**8 diagramas entidad-relación, 36 ejercicios de álgebra relacional y 39 consultas SQL, resueltos y explicados.**
 
-Los trabajos prácticos de una materia, hechos para correr: modelo entidad-relación, álgebra relacional y SQL.<br>Veinte de las consultas están resueltas también en álgebra relacional, con un evaluador escrito en Python.
+Las unidades 2, 4 y 5 de la materia. Las consultas corren en SQLite y en PostgreSQL,<br>y el álgebra relacional, en un evaluador escrito en Python.
 
 <a href="#-instalación"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/download-windows-dark.svg"><img src="docs/img/es/download-windows-light.svg" alt="Instalar en Windows" height="46"></picture></a>
 <a href="#-instalación"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/download-linux-dark.svg"><img src="docs/img/es/download-linux-light.svg" alt="Instalar en Linux" height="46"></picture></a>
@@ -20,13 +20,13 @@ Los trabajos prácticos de una materia, hechos para correr: modelo entidad-relac
 
 [English](README.md) · **Español**
 
-[El problema](#-el-problema) &nbsp;·&nbsp;
-[Qué hace](#-qué-hace) &nbsp;·&nbsp;
+[Qué hay](#-qué-hay) &nbsp;·&nbsp;
 [Instalación](#-instalación) &nbsp;·&nbsp;
-[Funciones](#-funciones) &nbsp;·&nbsp;
+[Las unidades](#-las-unidades) &nbsp;·&nbsp;
 [Los esquemas](#-los-esquemas) &nbsp;·&nbsp;
 [Cómo funciona](#-cómo-funciona) &nbsp;·&nbsp;
-[Límites](#-límites) &nbsp;·&nbsp;
+[Preguntas](#-preguntas) &nbsp;·&nbsp;
+[Contribuir](#-contribuir) &nbsp;·&nbsp;
 [El grupo](#-el-grupo)
 
 <picture>
@@ -40,26 +40,20 @@ Los trabajos prácticos de una materia, hechos para correr: modelo entidad-relac
 
 </div>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/problem-dark.svg"><img src="docs/img/icons/problem-light.svg" alt="" width="26" align="absmiddle"></picture> El problema
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> Qué hay
 
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/check-dark.svg"><img src="docs/img/icons/check-light.svg" alt="" width="36" align="absmiddle"></picture><br>Una consulta mal hecha también corre | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>Los datos lo pueden tapar | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>El álgebra queda en el papel |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/how-dark.svg"><img src="docs/img/icons/how-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unidad 2: el modelo | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unidad 4: álgebra relacional | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unidad 5: SQL |
 |:---:|:---:|:---:|
-| Devuelve filas y parecen bien. De las 39 que entregamos, cuatro daban mal. | Si nadie gana justo 100.000, escribir `>=` donde va `>` no cambia nada. | Nuestra carpeta está escrita a mano. No se podía correr, y tres ejercicios estaban mal. |
+| [Ocho escenarios](docs/unidad-2-modelo-entidad-relacion.md) con su diagrama, cómo se lee y las tablas que salen de él. | [Cinco ejercicios, 36 puntos](docs/unidad-4-algebra-relacional.md), paso a paso y con el resultado de cada expresión. | [Las 39 consultas](docs/unidad-5-sql.md) de la guía, cada una con su enunciado, cómo se piensa y sus filas. |
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> Qué hace
+Las tres unidades se cruzan en los mismos datos. Este es el ejercicio 1.1, del diagrama a la respuesta:
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/ways-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/img/es/ways-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/ways-dark.svg">
-  <img src="docs/img/es/ways-light.svg" alt="Cada una de las 39 preguntas se responde a mano y en SQL, en SQLite y en PostgreSQL. Veinte, además, en álgebra relacional. Los tests comprueban que las filas sean las mismas" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/es/units-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/es/units-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/es/units-dark.svg">
+  <img src="docs/img/es/units-light.svg" alt="Qué proveedores venden alguna parte roja, en las tres unidades: el diagrama con Proveedores, Catalog y Parts; cuatro pasos de álgebra relacional; y la consulta SQL. La respuesta es Big Red Tool, Perfunctory Parts y Yosemite Sham" width="100%">
 </picture>
-
-1. **A mano.** Las filas esperadas se calcularon con los datos, sin mirar la consulta. Están en [`tests/esperado.py`](tests/esperado.py).
-2. **En SQL.** Hay [un archivo por pregunta](sql), con el enunciado arriba. El mismo archivo corre en SQLite y en PostgreSQL.
-3. **En álgebra relacional.** Las soluciones de la carpeta, [escritas en Python](algebra/unidad4.py) con los mismos pasos y los mismos nombres.
-
-Ninguno usa a los otros, así que un error en uno aparece como una diferencia. Una fila repetida también es una diferencia.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Instalación
 
@@ -106,20 +100,31 @@ docker exec -it bd psql -U postgres
 
 </details>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> Funciones
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> Las unidades
 
-### ¿Qué responde cada ejercicio?
+### Unidad 2: ¿cómo se modela un escenario?
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/query-phone-dark.webp">
-  <source media="(max-width: 600px)" srcset="docs/img/query-phone-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/query-dark.webp">
-  <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lista los ejercicios. Después, vuelos/i y proveedores/06 muestran su enunciado, su SQL, las filas y la línea que dice que el álgebra relacional da lo mismo" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/unidad-2/der-5-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-dark.svg">
+  <img src="docs/img/unidad-2/der-5-light.svg" alt="Diagrama de un hospital: doctores, enfermeros y administrativos son tipos de personal, y cada uno tiene su vínculo con los pacientes" width="100%">
 </picture>
 
-`consultar.py` muestra el enunciado, la consulta, sus filas y si el álgebra da lo mismo. Las consultas son archivos de texto, así que podés cambiar una y volver a correrla: si sus filas ya no son las del álgebra, dice *DISTINTO de SQL*.
+Las entidades van en azul, los vínculos en rojo y las jerarquías en verde. Una línea gruesa quiere decir que participan todos los elementos, y la flecha con un 1, que lo hacen una sola vez: a cada paciente lo registra exactamente un administrativo.
 
-### ¿Cómo se pide «todos»?
+| N.º | Escenario | Qué tiene |
+|:---:|---|---|
+| 1 | [Universidad](docs/unidad-2-modelo-entidad-relacion.md#1-universidad) | Profesores, cursos y aulas en un solo vínculo entre los tres |
+| 2 | [Empresa](docs/unidad-2-modelo-entidad-relacion.md#2-empresa) | Empleados que supervisan a otros, sus clientes y sus proyectos |
+| 3 | [Ventas](docs/unidad-2-modelo-entidad-relacion.md#3-ventas) | Pedidos con sus productos, y la cantidad en el vínculo |
+| 4 | [Concesionaria](docs/unidad-2-modelo-entidad-relacion.md#4-concesionaria) | Pagos que solo existen dentro de una venta: una entidad débil |
+| 5 | [Hospital](docs/unidad-2-modelo-entidad-relacion.md#5-hospital) | Doctores, enfermeros y administrativos en una jerarquía |
+| 6 | [Facultad](docs/unidad-2-modelo-entidad-relacion.md#6-facultad) | Cursos de grado y de posgrado, sus profesores y sus facultades |
+| 7 | [Facultad con evaluaciones](docs/unidad-2-modelo-entidad-relacion.md#7-facultad-con-evaluaciones) | La anterior, con estudiantes y sus notas |
+| 10 | [Plataforma de streaming](docs/unidad-2-modelo-entidad-relacion.md#10-plataforma-de-streaming) | Planes, dispositivos, listas, películas, y series con sus episodios |
+
+### Unidad 4: ¿cómo se pide «todos»?
 
 *Proveedores que venden todas las partes rojas* es una división, y SQL no tiene un operador para eso. Siete de los 39 ejercicios son así. Acá hay tres formas de escribirlos.
 
@@ -156,28 +161,22 @@ WHERE NOT EXISTS (
 Relation(('sid',), [(1,), (3,)])
 ```
 
-### ¿El álgebra puede contar?
+La animación de arriba sigue esa división paso a paso. En la página de la unidad están [los demás ejercicios](docs/unidad-4-algebra-relacional.md), y también lo que el álgebra no puede hacer: sumar una columna o buscar quién tiene más.
 
-Hasta un número fijo, sí. El ejercicio 2.i pide los empleados certificados para exactamente tres aviones, y nuestra carpeta decía que no se podía. Tres copias de `Certificados`, con el mismo empleado y tres aviones distintos, dan los que tienen *al menos tres*. Si se sacan los que tienen *al menos cuatro*, quedan los exactos. Lo que no puede es buscar la cantidad más grande, como en el 2.h, porque ese número depende de los datos.
+### Unidad 5: ¿qué responde cada consulta?
 
-La carpeta entera está [transcripta, con sus correcciones](doc/unidad-4-algebra-relacional.md).
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/query-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/query-phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/query-dark.webp">
+  <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lista los ejercicios. Después, vuelos/i y proveedores/06 muestran su enunciado, su SQL, las filas y la línea que dice que el álgebra relacional da lo mismo" width="100%">
+</picture>
 
-### ¿Y si los datos fueran otros?
-
-Los tests agregan unas filas a cada esquema para que un solo operador mal puesto cambie el resultado:
-
-| Ejercicio | Qué se agrega | Qué error descubre |
-|:---:|---|---|
-| 2.d | un piloto que gana exactamente 100.000 | `>=` en lugar de `>` |
-| 2.c | un segundo vuelo de Bonn a Madras | un `DISTINCT` que falta |
-| 3.e | un alumno en dos clases del mismo profesor | contar alumnos y no inscripciones |
-| 1.11 | otro proveedor que cobra más | el máximo de todos |
-
-En [`test_casos_borde.py`](tests/test_casos_borde.py) hay 33: empates, tablas vacías, nombres con tilde y dos proveedores que se llaman igual.
+`consultar.py` muestra el enunciado, la consulta y sus filas. Veinte de los ejercicios están resueltos también en álgebra relacional, y dice si las dos dan lo mismo. [Todas las consultas están explicadas](docs/unidad-5-sql.md) en la página de la unidad, y además son [archivos](sql) que podés cambiar y volver a correr.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> Los esquemas
 
-Son los cuatro de la guía, dibujados con la notación que usamos en la unidad 2. Un atributo subrayado es la clave primaria. Una línea gruesa quiere decir que todos los elementos participan del vínculo, y la flecha con un 1, que lo hacen una sola vez.
+Los cuatro de la guía de SQL, con la misma notación que la unidad 2. Cada uno trae sus datos de prueba, elegidos para que todas las preguntas tengan una respuesta que valga la pena mirar.
 
 <details open>
 <summary><b>Proveedores y partes</b></summary>
@@ -260,7 +259,7 @@ Dos vínculos entre las mismas entidades. Trabajar en un departamento es de much
 | [`algebra/unidad4.py`](algebra/unidad4.py) | Las 20 soluciones, una función cada una |
 | [`consultar.py`](consultar.py) | La consola |
 
-El evaluador trabaja con conjuntos, como en la teoría. Las filas nunca se repiten y su orden no importa. Cada operación devuelve otra relación, así que se combinan como en el papel. La división está escrita con su definición, `π(R) − π((π(R) × S) − R)`, la de la animación de arriba.
+El evaluador trabaja con conjuntos, como en la teoría. Las filas nunca se repiten y su orden no importa. Cada operación devuelve otra relación, así que se pueden combinar. La división está escrita con su definición, `π(R) − π((π(R) × S) − R)`, la de la animación de arriba.
 
 <details>
 <summary><b>Comandos de consultar.py</b></summary>
@@ -275,14 +274,28 @@ En Linux, `python3` en lugar de `py`. Termina con código 1 si el ejercicio no e
 
 </details>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/limits-dark.svg"><img src="docs/img/icons/limits-light.svg" alt="" width="26" align="absmiddle"></picture> Límites
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/questions-dark.svg"><img src="docs/img/icons/questions-light.svg" alt="" width="26" align="absmiddle"></picture> Preguntas
 
-- **Dividir por nada.** Si ninguna parte es roja, «todas las partes rojas» se cumple para cualquier proveedor. Contando no aparece nadie, el álgebra encuentra a los que venden algo y la doble negación, a todos. Los tres coinciden en cuanto hay una.
-- **Mayúsculas.** SQLite no las distingue en `LIKE` y PostgreSQL sí, así que `boeing 737` es un Boeing solo en SQLite (2.a, 2.b y 2.e).
-- **Dos proveedores con el mismo nombre.** En el 1.11, si los dos se llaman Yosemite Sham y venden la misma parte al precio más alto, SQL la devuelve dos veces.
-- **Dos motores.** En MySQL, las comillas de `"from"` y `"to"` necesitan el modo `ANSI_QUOTES`. No se probó ahí.
-- **Tablas chicas.** Tienen las filas que cada pregunta necesita. No dicen nada sobre la velocidad.
-- **19 consultas sin álgebra.** Las de los dos últimos esquemas, la 2.h y la 2.j se comparan solo con el resultado a mano.
+<details>
+<summary><b>¿Puedo probar con otros datos?</b></summary>
+
+Sí. Cambiá el `datos.sql` de un esquema y volvé a correr `consultar.py`: carga todo de nuevo cada vez.
+
+</details>
+
+<details>
+<summary><b>¿Los dos motores dan siempre lo mismo?</b></summary>
+
+Con los datos del repo, sí. Hay una diferencia para tener en cuenta: `LIKE` no distingue mayúsculas en SQLite y en PostgreSQL sí, así que un avión llamado `boeing 737`, en minúscula, sería un Boeing solo en SQLite.
+
+</details>
+
+<details>
+<summary><b>¿Corre en MySQL?</b></summary>
+
+No se probó. Las comillas de `"from"` y `"to"` necesitarían el modo `ANSI_QUOTES`.
+
+</details>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/dev-dark.svg"><img src="docs/img/icons/dev-light.svg" alt="" width="26" align="absmiddle"></picture> Contribuir
 
@@ -292,7 +305,7 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
-Eso corre las 148 pruebas de SQLite, en menos de un segundo. Con la variable `PG_DSN` son 221, porque las consultas corren también en PostgreSQL:
+Eso corre las 210 pruebas de SQLite, en menos de un segundo: los resultados de cada ejercicio, casos borde como empates y tablas vacías, y que las páginas de las unidades muestren lo que da el código. Con la variable `PG_DSN` son 285, porque las consultas corren también en PostgreSQL:
 
 ```bash
 docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19
@@ -305,28 +318,6 @@ En PowerShell, escribí antes `$env:PG_DSN = "postgresql://…"` y después `py 
 
 Lo hizo el Grupo 20 para *Bases de Datos*, Ingeniería en Sistemas de Información, UTN Facultad Regional Resistencia, 2026. Somos Ulises Benjamín Aguirre, Gustavo Félix Fernández Calvi, Lautaro Adrián Gómez Basto, Guillermo Claudio Emmanuel Husak, José Andrés Markiewicz y [Braian Leonel Wolkowyski](https://github.com/wolkowyski).
 
-Lo que entregamos está en [`entrega-2026/`](entrega-2026), sin tocar: [unidad 2, modelo entidad-relación](entrega-2026/Carpeta%20TP%20Unidad%202%20-%20Modelo%20entidad-relaci%C3%B3n.pdf), [unidad 4, álgebra relacional](entrega-2026/Carpeta%20TP%20Unidad%204%20-%20%C3%81lgebra%20relacional.pdf) y [unidad 5, SQL](entrega-2026/Carpeta%20TP%20Unidad%205%20-%20SQL.pdf). [Lo que cambió desde entonces](docs/changes-since-the-delivery.md) tiene su propia página, en inglés.
-
-<details>
-<summary><b>Los ocho diagramas de la unidad 2</b></summary>
-
-| N.º | Tema | Qué muestra |
-|:---:|---|---|
-| 1 | Universidad | Un vínculo entre tres entidades, *Dicta*, en tres versiones |
-| 2 | Empresa | Empleados que supervisan a otros empleados, clientes y proyectos |
-| 3 | Ventas | Pedidos y productos, con la cantidad en el vínculo |
-| 4 | Concesionaria | Un pago que no existe sin su venta: una entidad débil |
-| 5 | Hospital | Doctores, enfermeros y administrativos, como tipos de personal |
-| 6 | Facultad | Profesores, cursos y facultades, con cursos de grado y de posgrado |
-| 7 | Facultad | El mismo, con estudiantes y evaluaciones |
-| 10 | Streaming | Usuarios, planes, dispositivos y contenidos; películas y series, y los episodios de una serie |
-
-<img src="docs/img/der-5-hospital.png" alt="Diagrama 5 de la entrega: el personal de un hospital, con doctores, enfermeros y administrativos, y sus vínculos con los pacientes" width="100%">
-
-<img src="docs/img/der-10-streaming.png" alt="Diagrama 10 de la entrega: una plataforma de streaming, con usuarios, listas, planes, dispositivos, contenidos, películas, series y episodios" width="100%">
-
-</details>
-
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/license-dark.svg"><img src="docs/img/icons/license-light.svg" alt="" width="26" align="absmiddle"></picture> Licencia
 
-[MIT](LICENSE) © 2026 los seis integrantes del Grupo 20. No alcanza a la [guía de SQL](doc/consigna/Guia_TP_SQL.pdf), que es de la cátedra. Los esquemas y los enunciados vienen de los capítulos 4 y 5 de *Sistemas de Gestión de Bases de Datos*, de Ramakrishnan y Gehrke. Los datos de prueba son nuestros.
+[MIT](LICENSE) © 2026 los seis integrantes del Grupo 20. No alcanza a la [guía de SQL](docs/consigna/Guia_TP_SQL.pdf), que es de la cátedra. Los esquemas y los enunciados vienen de los capítulos 4 y 5 de *Sistemas de Gestión de Bases de Datos*, de Ramakrishnan y Gehrke. Los datos de prueba son nuestros.

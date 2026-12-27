@@ -2,11 +2,11 @@
 
 <img src="docs/img/logo.svg" alt="Logo: the division sign made with the shapes of an entity-relationship diagram. The bar is an entity called SQL and the two dots are its attributes" width="170">
 
-# Databases: SQL and algebra
+# Databases: solved coursework
 
-**39 SQL queries that give the answer worked out by hand, on SQLite and on PostgreSQL.**
+**8 entity-relationship diagrams, 36 relational algebra exercises and 39 SQL queries, solved and explained.**
 
-The coursework of a databases subject, made to run: entity-relationship model, relational algebra and SQL.<br>Twenty of the queries are also solved in relational algebra, with an evaluator written in Python.
+Units 2, 4 and 5 of a databases course. The queries run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
 
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-windows-dark.svg"><img src="docs/img/en/download-windows-light.svg" alt="Install on Windows" height="46"></picture></a>
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-linux-dark.svg"><img src="docs/img/en/download-linux-light.svg" alt="Install on Linux" height="46"></picture></a>
@@ -20,13 +20,13 @@ The coursework of a databases subject, made to run: entity-relationship model, r
 
 **English** · [Español](README.es.md)
 
-[The problem](#-the-problem) &nbsp;·&nbsp;
-[What it does](#-what-it-does) &nbsp;·&nbsp;
+[What is inside](#-what-is-inside) &nbsp;·&nbsp;
 [Installation](#-installation) &nbsp;·&nbsp;
-[Features](#-features) &nbsp;·&nbsp;
+[The units](#-the-units) &nbsp;·&nbsp;
 [The schemas](#-the-schemas) &nbsp;·&nbsp;
 [How it works](#-how-it-works) &nbsp;·&nbsp;
-[Limits](#-limits) &nbsp;·&nbsp;
+[Questions](#-questions) &nbsp;·&nbsp;
+[Contributing](#-contributing) &nbsp;·&nbsp;
 [The group](#-the-group)
 
 <picture>
@@ -40,26 +40,22 @@ The coursework of a databases subject, made to run: entity-relationship model, r
 
 </div>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/problem-dark.svg"><img src="docs/img/icons/problem-light.svg" alt="" width="26" align="absmiddle"></picture> The problem
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What is inside
 
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/check-dark.svg"><img src="docs/img/icons/check-light.svg" alt="" width="36" align="absmiddle"></picture><br>A wrong query also runs | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>The data can hide it | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>Algebra stays on paper |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/how-dark.svg"><img src="docs/img/icons/how-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 2: the model | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 4: relational algebra | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 5: SQL |
 |:---:|:---:|:---:|
-| It returns rows and they look fine. Of the 39 that we handed in, four gave the wrong ones. | If nobody earns exactly 100,000, writing `>=` where it says `>` changes nothing. | Our folder is handwritten. There was no way to run it, and three expressions were wrong. |
+| [Eight scenarios](docs/unidad-2-modelo-entidad-relacion.md) with their diagram, how to read it and the tables that come out of it. | [Five exercises, 36 items](docs/unidad-4-algebra-relacional.md), step by step and with the result of each expression. | [The 39 queries](docs/unidad-5-sql.md) of the guide, each one with its statement, its reasoning and its rows. |
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What it does
+The three units meet in the same data. This is exercise 1.1, from the diagram to the answer:
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/ways-phone-dark.svg">
-  <source media="(max-width: 600px)" srcset="docs/img/en/ways-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/ways-dark.svg">
-  <img src="docs/img/en/ways-light.svg" alt="Each of the 39 questions is answered by hand and in SQL, on SQLite and PostgreSQL. Twenty of them, also in relational algebra. The tests check that the rows are the same" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/units-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/en/units-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/units-dark.svg">
+  <img src="docs/img/en/units-light.svg" alt="Which suppliers sell a red part, in the three units: the diagram with Proveedores, Catalog and Parts; four steps of relational algebra; and the SQL query. The answer is Big Red Tool, Perfunctory Parts and Yosemite Sham" width="100%">
 </picture>
 
-1. **By hand.** The expected rows were worked out from the data, without looking at the query. They are in [`tests/esperado.py`](tests/esperado.py).
-2. **In SQL.** There is [one file for each question](sql), with its statement at the top. The same file runs on SQLite and on PostgreSQL.
-3. **In relational algebra.** The solutions of the folder, [written in Python](algebra/unidad4.py) with the same steps and the same names.
-
-None of them uses the others, so a mistake in one shows up as a difference. A repeated row is also a difference.
+The pages of each unit are in Spanish, like the assignments.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Installation
 
@@ -106,20 +102,31 @@ docker exec -it bd psql -U postgres
 
 </details>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> Features
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> The units
 
-### What does each exercise answer?
+### Unit 2: how is a scenario modeled?
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/query-phone-dark.webp">
-  <source media="(max-width: 600px)" srcset="docs/img/query-phone-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/query-dark.webp">
-  <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lists the exercises. Then vuelos/i and proveedores/06 show their statement, their SQL, the rows and the line that says that the relational algebra gives the same" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/unidad-2/der-5-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-dark.svg">
+  <img src="docs/img/unidad-2/der-5-light.svg" alt="Diagram of a hospital: doctors, nurses and administrative staff are kinds of staff, and each one has its own relationship with the patients" width="100%">
 </picture>
 
-`consultar.py` shows the statement, the query, its rows and whether the algebra gives the same. It speaks Spanish, like the exercises. The queries are text files, so you can change one and run it again: if its rows are no longer those of the algebra, it says *DISTINTO de SQL*.
+Entities in blue, relationships in red and hierarchies in green. A thick line means that every element takes part, and the arrow with a 1, that it does so only once: each patient is registered by exactly one administrative employee.
 
-### How do you ask for "every"?
+| No. | Scenario | What it has |
+|:---:|---|---|
+| 1 | [University](docs/unidad-2-modelo-entidad-relacion.md#1-universidad) | Teachers, courses and classrooms in one relationship among the three |
+| 2 | [Company](docs/unidad-2-modelo-entidad-relacion.md#2-empresa) | Employees who supervise others, their customers and their projects |
+| 3 | [Sales](docs/unidad-2-modelo-entidad-relacion.md#3-ventas) | Orders with their products, and the quantity in the relationship |
+| 4 | [Car dealer](docs/unidad-2-modelo-entidad-relacion.md#4-concesionaria) | Payments that only exist within a sale: a weak entity |
+| 5 | [Hospital](docs/unidad-2-modelo-entidad-relacion.md#5-hospital) | Doctors, nurses and administrative staff in a hierarchy |
+| 6 | [Faculty](docs/unidad-2-modelo-entidad-relacion.md#6-facultad) | Undergraduate and postgraduate courses, their teachers and their faculties |
+| 7 | [Faculty with exams](docs/unidad-2-modelo-entidad-relacion.md#7-facultad-con-evaluaciones) | The previous one, with students and their marks |
+| 10 | [Streaming platform](docs/unidad-2-modelo-entidad-relacion.md#10-plataforma-de-streaming) | Plans, devices, lists, films, and series with their episodes |
+
+### Unit 4: how do you ask for "every"?
 
 *Suppliers that sell every red part* is a division, and SQL has no operator for it. Seven of the 39 exercises are like this. There are three ways to write them here.
 
@@ -156,28 +163,22 @@ WHERE NOT EXISTS (
 Relation(('sid',), [(1,), (3,)])
 ```
 
-### Can the algebra count?
+The animation at the top follows that division step by step. The page of the unit has [the rest of the exercises](docs/unidad-4-algebra-relacional.md), and also what the algebra cannot do: add up a column, or find who has the most.
 
-Up to a fixed number, yes. Exercise 2.i asks for the employees certified for exactly three aircraft, and our folder said that it could not be done. Three copies of `Certificados`, with the same employee and three different aircraft, give those who have *at least three*. Taking away those who have *at least four* leaves the exact ones. What it cannot do is look for the largest count, as in 2.h, because that number depends on the data.
+### Unit 5: what does each query answer?
 
-The whole folder is [transcribed, with its corrections](doc/unidad-4-algebra-relacional.md), in Spanish.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/query-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/query-phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/query-dark.webp">
+  <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lists the exercises. Then vuelos/i and proveedores/06 show their statement, their SQL, the rows and the line that says that the relational algebra gives the same" width="100%">
+</picture>
 
-### And if the data were different?
-
-The tests add a few rows to each schema so that one wrong operator changes the answer:
-
-| Exercise | What is added | What it catches |
-|:---:|---|---|
-| 2.d | a pilot who earns exactly 100,000 | `>=` instead of `>` |
-| 2.c | a second flight from Bonn to Madras | a missing `DISTINCT`  |
-| 3.e | a student in two classes of the same teacher | counting students, not enrollments |
-| 1.11 | another supplier who charges more | the maximum of everybody |
-
-[`test_casos_borde.py`](tests/test_casos_borde.py) has 33 of them: ties, empty tables, names with accents and two suppliers with the same name.
+`consultar.py` shows the statement, the query and its rows. Twenty of the exercises are also solved in relational algebra, and it says whether both give the same. [Every query is explained](docs/unidad-5-sql.md) on the page of the unit, and is also [a file](sql) that you can change and run again.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> The schemas
 
-They are the four of the guide, drawn in the notation that we used in unit 2. An underlined attribute is the primary key. A thick line means that every element takes part in the relationship, and the arrow with a 1, that it does so only once.
+The four of the SQL guide, in the same notation as unit 2. Each one has its sample data, chosen so that every question has an answer worth looking at.
 
 <details open>
 <summary><b>Suppliers and parts</b></summary>
@@ -260,7 +261,7 @@ Two relationships between the same entities. Working in a department is many to 
 | [`algebra/unidad4.py`](algebra/unidad4.py) | The 20 solutions, one function each |
 | [`consultar.py`](consultar.py) | The console |
 
-The evaluator works with sets, as in the theory. Rows are never repeated and their order does not matter. Each operation returns another relation, so they can be combined as on paper. The division is written with its definition, `π(R) − π((π(R) × S) − R)`, the one of the animation at the top.
+The evaluator works with sets, as in the theory. Rows are never repeated and their order does not matter. Each operation returns another relation, so they can be combined. The division is written with its definition, `π(R) − π((π(R) × S) − R)`, the one of the animation at the top.
 
 <details>
 <summary><b>Commands of consultar.py</b></summary>
@@ -275,14 +276,28 @@ On Linux, `python3` instead of `py`. It ends with code 1 if the exercise does no
 
 </details>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/limits-dark.svg"><img src="docs/img/icons/limits-light.svg" alt="" width="26" align="absmiddle"></picture> Limits
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/questions-dark.svg"><img src="docs/img/icons/questions-light.svg" alt="" width="26" align="absmiddle"></picture> Questions
 
-- **Dividing by nothing.** If no part is red, "every red part" is true for any supplier. Counting finds nobody, the algebra finds those who sell something and the double negation, everybody. The three agree as soon as there is one.
-- **Capital letters.** SQLite ignores them in `LIKE` and PostgreSQL does not, so `boeing 737` is a Boeing only in SQLite (2.a, 2.b and 2.e).
-- **Two suppliers with the same name.** In 1.11, if both are called Yosemite Sham and sell the same part at the highest price, SQL returns it twice.
-- **Two engines.** On MySQL, the quotes of `"from"` and `"to"` need the mode `ANSI_QUOTES`. It was not tried there.
-- **Small tables.** They have the rows that each question needs. They say nothing about speed.
-- **19 queries without algebra.** Those of the last two schemas, 2.h and 2.j are checked only against the answer by hand.
+<details>
+<summary><b>Can I try it with other data?</b></summary>
+
+Yes. Change the `datos.sql` of a schema and run `consultar.py` again: it loads everything from the start each time.
+
+</details>
+
+<details>
+<summary><b>Do both engines always give the same?</b></summary>
+
+With the data of the repo, yes. There is one difference to keep in mind: `LIKE` ignores capital letters in SQLite and not in PostgreSQL, so an aircraft called `boeing 737`, in lower case, would only be a Boeing in SQLite.
+
+</details>
+
+<details>
+<summary><b>Does it run on MySQL?</b></summary>
+
+It was not tried. The quotes of `"from"` and `"to"` would need the mode `ANSI_QUOTES`.
+
+</details>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/dev-dark.svg"><img src="docs/img/icons/dev-light.svg" alt="" width="26" align="absmiddle"></picture> Contributing
 
@@ -292,7 +307,7 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
-That runs the 148 tests of SQLite, in less than a second. With the variable `PG_DSN` they are 221, because the queries also run on PostgreSQL:
+That runs the 210 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, and that the pages of the units show what the code gives. With the variable `PG_DSN` they are 285, because the queries also run on PostgreSQL:
 
 ```bash
 docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19
@@ -305,28 +320,6 @@ In PowerShell, write `$env:PG_DSN = "postgresql://…"` first and then `py -m py
 
 Group 20 made it for *Bases de Datos* (Databases), Information Systems Engineering, UTN Facultad Regional Resistencia, 2026. We are Ulises Benjamín Aguirre, Gustavo Félix Fernández Calvi, Lautaro Adrián Gómez Basto, Guillermo Claudio Emmanuel Husak, José Andrés Markiewicz and [Braian Leonel Wolkowyski](https://github.com/wolkowyski).
 
-What we handed in is in [`entrega-2026/`](entrega-2026), untouched and in Spanish: [unit 2, entity-relationship model](entrega-2026/Carpeta%20TP%20Unidad%202%20-%20Modelo%20entidad-relaci%C3%B3n.pdf), [unit 4, relational algebra](entrega-2026/Carpeta%20TP%20Unidad%204%20-%20%C3%81lgebra%20relacional.pdf) and [unit 5, SQL](entrega-2026/Carpeta%20TP%20Unidad%205%20-%20SQL.pdf). [What changed since then](docs/changes-since-the-delivery.md) has its own page.
-
-<details>
-<summary><b>The eight diagrams of unit 2</b></summary>
-
-| No. | Domain | What it shows |
-|:---:|---|---|
-| 1 | University | A relationship among three entities, *Dicta*, in three versions |
-| 2 | Company | Employees who supervise other employees, customers and projects |
-| 3 | Sales | Orders and products, with the quantity in the relationship |
-| 4 | Car dealer | A payment that does not exist without its sale: a weak entity |
-| 5 | Hospital | Doctors, nurses and administrative staff, as kinds of staff |
-| 6 | Faculty | Teachers, courses and faculties, with undergraduate and postgraduate courses |
-| 7 | Faculty | The same, with students and exams |
-| 10 | Streaming | Users, plans, devices and content; films and series, and the episodes of a series |
-
-<img src="docs/img/der-5-hospital.png" alt="Diagram 5 of the delivery: the staff of a hospital, with doctors, nurses and administrative staff, and their relationships with the patients" width="100%">
-
-<img src="docs/img/der-10-streaming.png" alt="Diagram 10 of the delivery: a streaming platform, with users, lists, plans, devices, content, films, series and episodes" width="100%">
-
-</details>
-
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/license-dark.svg"><img src="docs/img/icons/license-light.svg" alt="" width="26" align="absmiddle"></picture> License
 
-[MIT](LICENSE) © 2026 the six members of Group 20. It does not cover the [SQL guide](doc/consigna/Guia_TP_SQL.pdf), which belongs to the course. The schemas and the statements come from chapters 4 and 5 of *Database Management Systems*, by Ramakrishnan and Gehrke. The sample data is ours.
+[MIT](LICENSE) © 2026 the six members of Group 20. It does not cover the [SQL guide](docs/consigna/Guia_TP_SQL.pdf), which belongs to the course. The schemas and the statements come from chapters 4 and 5 of *Database Management Systems*, by Ramakrishnan and Gehrke. The sample data is ours.
