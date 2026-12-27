@@ -16,7 +16,7 @@ CREATE TABLE Banco (
 );
 
 CREATE TABLE Cuenta (
-    cod_banco  INTEGER       NOT NULL REFERENCES Banco (codigo),
+    cod_banco  INTEGER       NOT NULL REFERENCES Banco (codigo) ON DELETE CASCADE,
     sucursal   INTEGER       NOT NULL,
     control    INTEGER       NOT NULL,
     nro_cuenta INTEGER       NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE Vocal (
 );
 
 CREATE TABLE Propiedad (
-    cod_consorcio   INTEGER      NOT NULL REFERENCES Consorcio (codigo),
+    cod_consorcio   INTEGER      NOT NULL REFERENCES Consorcio (codigo) ON DELETE CASCADE,
     portal          INTEGER      NOT NULL,
     planta          INTEGER      NOT NULL,
     letra           VARCHAR(2)   NOT NULL,
@@ -141,7 +141,7 @@ CREATE TABLE Cuota (
 );
 
 CREATE TABLE Gasto (
-    cuit          VARCHAR(20)   NOT NULL,
+    cuit          VARCHAR(20)   NOT NULL REFERENCES Empresa (cuit) ON DELETE CASCADE,
     nro_recibo    INTEGER       NOT NULL,
     fecha         DATE          NOT NULL,
     importe       NUMERIC(12,2) NOT NULL,

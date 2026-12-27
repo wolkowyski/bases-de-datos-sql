@@ -52,7 +52,7 @@ CREATE TABLE Voluntario (
 );
 
 CREATE TABLE Proyecto (
-    cuit          VARCHAR(20)  NOT NULL REFERENCES Asociacion (cuit),
+    cuit          VARCHAR(20)  NOT NULL REFERENCES Asociacion (cuit) ON DELETE CASCADE,
     nro           INTEGER      NOT NULL,
     pais          VARCHAR(40)  NOT NULL,
     zona          VARCHAR(40)  NOT NULL,

@@ -8,7 +8,7 @@ CREATE TABLE Area (
 );
 
 CREATE TABLE Tema (
-    area             VARCHAR(40) NOT NULL REFERENCES Area (nombre),
+    area             VARCHAR(40) NOT NULL REFERENCES Area (nombre) ON DELETE CASCADE,
     nombre           VARCHAR(40) NOT NULL,
     area_principal   VARCHAR(40),
     nombre_principal VARCHAR(40),
@@ -22,7 +22,7 @@ CREATE TABLE Asignatura (
 );
 
 CREATE TABLE Apunte (
-    cod_asignatura INTEGER       NOT NULL REFERENCES Asignatura (codigo),
+    cod_asignatura INTEGER       NOT NULL REFERENCES Asignatura (codigo) ON DELETE CASCADE,
     titulo         VARCHAR(80)   NOT NULL,
     fecha_edicion  DATE          NOT NULL,
     costo          NUMERIC(10,2) NOT NULL CHECK (costo >= 0),
