@@ -3,7 +3,7 @@
 
 -- The guide's wording ("toma clases en el aula R128") is ambiguous. The group
 -- counted the classes each faculty member teaches in R128. The textbook
--- version of this exercise (Ramakrishnan 5.2.8) asks instead for faculty who
+-- version of this exercise (Ramakrishnan 5.1.9) asks instead for faculty who
 -- teach only in R128.
 SELECT f.fname, COUNT(c.name) AS total_clases
 FROM Faculty f
