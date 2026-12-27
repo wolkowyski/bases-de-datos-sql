@@ -175,15 +175,6 @@ def ej2_d(db: DB) -> Relation:
     return d / a
 
 
-def ej2_d_entrega(db: DB) -> Relation:
-    """The delivered version of 2.d, kept to show why it had to change."""
-    a = db["Empleados"].select(lambda t: t.salary > 100000).project("eid")
-    b = db["Vuelos"].theta_join(db["Avión"], lambda t: t.distance <= t.cruisingrange)
-    c = b.join(db["Certificados"])
-    d = c.project("flno", "eid")
-    return d / a
-
-
 def ej2_e(db: DB) -> Relation:
     """B <- pi_eid(Certificados join sigma_cruisingrange>3000(Avion))
     D <- pi_eid(Certificados join sigma_aname='Boeing'(Avion))

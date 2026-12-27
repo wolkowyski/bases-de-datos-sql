@@ -5,8 +5,11 @@ The same files also run on PostgreSQL: see tests/conftest.py.
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Iterable
 from decimal import Decimal
 from pathlib import Path
+
+from algebra.relacional import Relation
 
 ROOT = Path(__file__).resolve().parent
 SQL_DIR = ROOT / "sql"
@@ -61,21 +64,19 @@ def run(conn, sql: str) -> tuple[list[str], list[tuple]]:
     return columns, [tuple(r) for r in cur.fetchall()]
 
 
-def sqlite_tables(conn: sqlite3.Connection) -> dict[str, tuple[tuple[str, ...], list[tuple]]]:
-    """Every table as (columns, rows), to build relational algebra relations."""
-    names = [r[0] for r in conn.execute(
-        "SELECT name FROM sqlite_master WHERE type = 'table'")]
-    result = {}
-    for name in names:
-        columns, rows = run(conn, f'SELECT * FROM "{name}"')
-        result[name] = (tuple(columns), rows)
-    return result
+def relations(conn: sqlite3.Connection) -> dict[str, Relation]:
+    """Every table as a relation, for the relational algebra."""
+    names = conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'").fetchall()
+    return {name: Relation(*run(conn, f'SELECT * FROM "{name}"')) for name, in names}
 
 
-def normalize(value):
-    """Makes values comparable across engines: PostgreSQL returns Decimal for
+def normalize(row: Iterable) -> tuple:
+    """Makes rows comparable across engines: PostgreSQL returns Decimal for
     NUMERIC and AVG, SQLite returns int or float."""
-    if isinstance(value, (Decimal, float)):
-        value = round(float(value), 2)
-        return int(value) if value.is_integer() else value
-    return value
+    def plain(value):
+        if isinstance(value, (Decimal, float)):
+            value = round(float(value), 2)
+            return int(value) if value.is_integer() else value
+        return value
+
+    return tuple(map(plain, row))

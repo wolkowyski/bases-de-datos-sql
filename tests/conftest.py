@@ -4,6 +4,7 @@ Every test runs on SQLite. If the PG_DSN environment variable is set (CI does
 it), the same tests also run on PostgreSQL, each domain in its own schema.
 """
 import os
+from contextlib import closing
 
 import pytest
 
@@ -14,15 +15,14 @@ ENGINES = ["sqlite"] + (["postgres"] if PG_DSN else [])
 
 
 class SQLiteDB:
-    def __init__(self):
-        self.conns = {d: motor.sqlite_connection(d) for d in motor.DOMAINS}
-
-    def run(self, domain, sql):
-        return motor.run(self.conns[domain], sql)
+    def run(self, domain, sql, extra=""):
+        """Rows of `sql` on the sample data, after the statements in `extra`."""
+        with closing(motor.sqlite_connection(domain)) as conn:
+            conn.executescript(extra)
+            return motor.run(conn, sql)[1]
 
     def close(self):
-        for c in self.conns.values():
-            c.close()
+        pass
 
 
 class PostgresDB:
@@ -36,9 +36,10 @@ class PostgresDB:
             self.conn.execute(f"SET search_path TO {domain}")
             self.conn.execute(motor.setup_script(domain))
 
-    def run(self, domain, sql):
-        self.conn.execute(f"SET search_path TO {domain}")
-        return motor.run(self.conn, sql)
+    def run(self, domain, sql, extra=""):
+        with self.conn.transaction(force_rollback=True):
+            self.conn.execute(f"SET LOCAL search_path TO {domain}; {extra}")
+            return motor.run(self.conn, sql)[1]
 
     def close(self):
         self.conn.close()

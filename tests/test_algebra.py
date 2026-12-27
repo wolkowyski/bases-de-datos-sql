@@ -1,31 +1,45 @@
 """Checks the unit 4 relational algebra against the unit 5 expected results,
 on the same sample data."""
+from contextlib import closing
+
 import pytest
 
 import motor
-from algebra.relacional import Relation, from_tables
-from algebra.unidad4 import SOLUTIONS, ej2_d_entrega
+from algebra.relacional import Relation
+from algebra.unidad4 import SOLUTIONS
 from esperado import ESPERADO
 
 
 @pytest.fixture(scope="module")
 def dbs():
-    return {d: from_tables(motor.sqlite_tables(motor.sqlite_connection(d)))
-            for d in ("proveedores", "vuelos")}
+    result = {}
+    for domain in ("proveedores", "vuelos"):
+        with closing(motor.sqlite_connection(domain)) as conn:
+            result[domain] = motor.relations(conn)
+    return result
 
 
 @pytest.mark.parametrize("key", sorted(SOLUTIONS))
 def test_algebra_matches_sql(dbs, key):
     result = SOLUTIONS[key](dbs[key.split("/")[0]])
-    expected = {tuple(motor.normalize(v) for v in row) for row in ESPERADO[key]}
-    got = {tuple(motor.normalize(v) for v in row) for row in result.rows}
-    assert got == expected
+    assert set(map(motor.normalize, result.rows)) == set(map(motor.normalize, ESPERADO[key]))
+
+
+# --------------------- two delivered expressions, to show why they had to change
+def test_delivered_intersection_of_whole_rows_is_empty(dbs):
+    # A red row never equals a green one: 1.4 has to project before it intersects.
+    db = dbs["proveedores"]
+    red, green = (db["Catalog"].join(db["Parts"].select(lambda t, c=c: t.color == c)) for c in ("roja", "verde"))
+    assert len((red & green).project("sid")) == 0
 
 
 def test_delivered_division_by_all_well_paid_employees_is_empty(dbs):
     # Diego earns over 100,000 but is not a pilot, so no flight is flown by
     # "every" well-paid employee: this is why 2.d had to divide by pilots.
-    assert len(ej2_d_entrega(dbs["vuelos"])) == 0
+    db = dbs["vuelos"]
+    well_paid = db["Empleados"].select(lambda t: t.salary > 100000).project("eid")
+    can_fly = db["Vuelos"].theta_join(db["Avión"], lambda t: t.distance <= t.cruisingrange).join(db["Certificados"])
+    assert len(can_fly.project("flno", "eid") / well_paid) == 0
 
 
 # ------------------------------------------------------------ the operators

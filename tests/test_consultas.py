@@ -8,7 +8,7 @@ from esperado import ESPERADO
 
 
 def as_bag(rows):
-    return Counter(tuple(motor.normalize(v) for v in row) for row in rows)
+    return Counter(map(motor.normalize, rows))
 
 
 def test_every_exercise_has_an_expected_result():
@@ -17,8 +17,7 @@ def test_every_exercise_has_an_expected_result():
 
 @pytest.mark.parametrize("key", motor.query_keys())
 def test_query(db, key):
-    domain = key.split("/")[0]
-    _, rows = db.run(domain, motor.query_path(key).read_text(encoding="utf-8"))
+    rows = db.run(key.split("/")[0], motor.split_query(key)[1])
     assert as_bag(rows) == as_bag(ESPERADO[key])
 
 

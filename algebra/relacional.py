@@ -13,16 +13,15 @@ written on paper.
 """
 from __future__ import annotations
 
-from typing import Callable, Iterable, Mapping
+from collections.abc import Callable, Iterable
 
 
-class Row(Mapping):
-    """Read-only view of one tuple: row["sid"] or row.sid."""
-
-    __slots__ = ("_values",)
+class Row:
+    """One tuple inside a condition: row.sid, or row["from"] when the name of
+    the attribute is a Python keyword."""
 
     def __init__(self, attributes: tuple[str, ...], values: tuple):
-        object.__setattr__(self, "_values", dict(zip(attributes, values)))
+        self._values = dict(zip(attributes, values))
 
     def __getitem__(self, name):
         return self._values[name]
@@ -32,12 +31,6 @@ class Row(Mapping):
             return self._values[name]
         except KeyError:
             raise AttributeError(name) from None
-
-    def __iter__(self):
-        return iter(self._values)
-
-    def __len__(self):
-        return len(self._values)
 
 
 class Relation:
@@ -64,17 +57,11 @@ class Relation:
         idx = [self.attributes.index(a) for a in attributes]
         return Relation(attributes, (tuple(r[i] for i in idx) for r in self.rows))
 
-    def rename(self, *new_names: str, **mapping: str) -> Relation:
-        """rho: renames every attribute by position, or some of them by name."""
-        if new_names and mapping:
-            raise ValueError("rename by position or by name, not both")
-        if new_names:
-            if len(new_names) != len(self.attributes):
-                raise ValueError("rename by position needs one name per attribute")
-            names = new_names
-        else:
-            names = tuple(mapping.get(a, a) for a in self.attributes)
-        return Relation(names, self.rows)
+    def rename(self, *new_names: str) -> Relation:
+        """rho: renames every attribute, by position."""
+        if len(new_names) != len(self.attributes):
+            raise ValueError("rename needs one name per attribute")
+        return Relation(new_names, self.rows)
 
     # -------------------------------------------------------------- binary ops
     def product(self, other: Relation) -> Relation:
@@ -141,16 +128,8 @@ class Relation:
                 and self.attributes == other.attributes
                 and self.rows == other.rows)
 
-    def __hash__(self):
-        return hash((self.attributes, self.rows))
-
     def __len__(self):
         return len(self.rows)
 
     def __repr__(self):
         return f"Relation({self.attributes}, {sorted(self.rows, key=repr)})"
-
-
-def from_tables(tables: Mapping[str, tuple[tuple[str, ...], list[tuple]]]) -> dict[str, Relation]:
-    """Builds one relation per table from {name: (columns, rows)}."""
-    return {name: Relation(cols, rows) for name, (cols, rows) in tables.items()}
