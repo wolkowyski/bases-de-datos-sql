@@ -246,12 +246,12 @@ def ej2_i(db: DB) -> Relation:
     "at least 3" minus "at least 4".
     """
     def at_least(n: int) -> Relation:
-        copies = [db["Certificados"].rename(f"eid{k}", f"aid{k}") for k in range(n)]
+        copies = [db["Certificados"].rename(f"eid{k}", f"aid{k}") for k in range(1, n + 1)]
         r = copies[0]
-        for k in range(1, n):
-            r = r.theta_join(copies[k], lambda t, k=k: t[f"eid{k}"] == t[f"eid{k-1}"]
+        for k in range(2, n + 1):
+            r = r.theta_join(copies[k - 1], lambda t, k=k: t[f"eid{k}"] == t[f"eid{k-1}"]
                              and t[f"aid{k}"] > t[f"aid{k-1}"])
-        return r.project("eid0")
+        return r.project("eid1")
 
     return at_least(3) - at_least(4)
 
