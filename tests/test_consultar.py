@@ -15,6 +15,14 @@ def test_lists_every_exercise(capsys):
     assert [line.split()[0] for line in lines] == motor.query_keys()
 
 
+def test_the_list_fits_in_a_narrow_terminal(capsys, monkeypatch):
+    monkeypatch.setenv("COLUMNS", "60")
+    consultar.main([])
+    lines = capsys.readouterr().out.splitlines()
+    assert len(lines) == len(motor.query_keys())
+    assert max(map(len, lines)) < 60
+
+
 def test_shows_statement_result_and_algebra(capsys):
     assert consultar.main(["proveedores/05"]) == 0
     out = capsys.readouterr().out

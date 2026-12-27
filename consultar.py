@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import sys
 from contextlib import closing
+from shutil import get_terminal_size
 from textwrap import shorten
 
 import motor
@@ -58,8 +59,10 @@ def main(args: list[str]) -> int:
         stream.reconfigure(encoding="utf-8")
     keys = motor.query_keys()
     if not args:
+        # One line per exercise: what does not fit in the terminal is cut at a word.
+        width = max(20, get_terminal_size((108, 24)).columns - 18)
         for key in keys:
-            print(f"{key:16} {shorten(motor.statement(key), 90, placeholder='…')}")
+            print(f"{key:16} {shorten(motor.statement(key), width, placeholder='…')}")
         return 0
     selected = [k for k in keys if k == args[0] or k.split("/")[0] == args[0]]
     if not selected:
