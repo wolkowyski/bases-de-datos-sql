@@ -44,7 +44,7 @@ Los trabajos prácticos de una materia, hechos para correr: modelo entidad-relac
 
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/check-dark.svg"><img src="docs/img/icons/check-light.svg" alt="" width="36" align="absmiddle"></picture><br>Una consulta mal hecha también corre | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>Los datos lo pueden tapar | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>El álgebra queda en el papel |
 |:---:|:---:|:---:|
-| Devuelve filas y parecen bien. De las 39 que entregamos, cuatro daban las equivocadas. | Si nadie gana exactamente 100.000, escribir `>=` donde va `>` no cambia nada. | Nuestra carpeta es manuscrita. No había forma de correrla, y tres expresiones estaban mal. |
+| Devuelve filas y parecen bien. De las 39 que entregamos, cuatro daban mal. | Si nadie gana justo 100.000, escribir `>=` donde va `>` no cambia nada. | Nuestra carpeta está escrita a mano. No se podía correr, y tres ejercicios estaban mal. |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> Qué hace
 
