@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/logo.svg" alt="Logo: the division sign made with the shapes of an entity-relationship diagram. The bar is an entity called SQL and the two dots are its attributes" width="170">
+<img src="docs/img/logo.svg" alt="Logo: a database with SQL written on it, and around it six discs with the symbols of relational algebra: projection, selection, rename, join, union and intersection" width="170">
 
 # Databases: solved coursework
 
@@ -36,7 +36,7 @@ Each unit has its page. The queries and the tables run on SQLite and on PostgreS
   <img src="docs/img/en/division-light.svg" alt="The relational division step by step. Five suppliers sell something; with two red parts there should be ten pairs, and five are missing. Suppliers 2, 4 and 5 have a gap. The other two, 1 and 3, sell every red part" width="100%">
 </picture>
 
-<sub>The relational division, with the data of exercise 1.6. The boxed suppliers are the answer.</sub>
+<sub>The relational division, with the data of exercise 1.6. Suppliers 1 and 3 have every pair, so they are the answer.</sub>
 
 </div>
 
