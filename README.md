@@ -163,7 +163,7 @@ WHERE NOT EXISTS (
 Relation(('sid',), [(1,), (3,)])
 ```
 
-The animation at the top follows that division step by step. The page of the unit has [the rest of the exercises](docs/unidad-4-algebra-relacional.md), and also what the algebra cannot do: add up a column, or find who has the most.
+The animation at the top follows that division step by step. The page of the unit has [the rest of the exercises](docs/unidad-4-algebra-relacional.md), and also what the algebra cannot do: add up a column, or find who is certified for the most aircraft.
 
 ### Unit 5: what does each query answer?
 
@@ -258,7 +258,7 @@ Two relationships between the same entities. Working in a department is many to 
 |---|---|
 | [`motor.py`](motor.py) | Loads a schema with its data in SQLite, in memory, and runs a query |
 | [`algebra/relacional.py`](algebra/relacional.py) | The evaluator: a relation is a set of tuples with named attributes, and σ, π, ρ, ⋈, ×, ∪, ∩, − and ÷ are its operations |
-| [`algebra/unidad4.py`](algebra/unidad4.py) | The 20 solutions, one function each |
+| [`algebra/unidad4.py`](algebra/unidad4.py) | The solutions of unit 4, one function each |
 | [`consultar.py`](consultar.py) | The console |
 
 The evaluator works with sets, as in the theory. Rows are never repeated and their order does not matter. Each operation returns another relation, so they can be combined. The division is written with its definition, `π(R) − π((π(R) × S) − R)`, the one of the animation at the top.

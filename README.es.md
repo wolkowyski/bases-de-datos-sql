@@ -161,7 +161,7 @@ WHERE NOT EXISTS (
 Relation(('sid',), [(1,), (3,)])
 ```
 
-La animación de arriba sigue esa división paso a paso. En la página de la unidad están [los demás ejercicios](docs/unidad-4-algebra-relacional.md), y también lo que el álgebra no puede hacer: sumar una columna o buscar quién tiene más.
+La animación de arriba sigue esa división paso a paso. En la página de la unidad están [los demás ejercicios](docs/unidad-4-algebra-relacional.md), y también lo que el álgebra no puede hacer: sumar una columna o buscar quién está certificado para más aviones.
 
 ### Unidad 5: ¿qué responde cada consulta?
 
@@ -256,7 +256,7 @@ Dos vínculos entre las mismas entidades. Trabajar en un departamento es de much
 |---|---|
 | [`motor.py`](motor.py) | Carga un esquema con sus datos en SQLite, en memoria, y corre una consulta |
 | [`algebra/relacional.py`](algebra/relacional.py) | El evaluador: una relación es un conjunto de tuplas con atributos que tienen nombre, y σ, π, ρ, ⋈, ×, ∪, ∩, − y ÷ son sus operaciones |
-| [`algebra/unidad4.py`](algebra/unidad4.py) | Las 20 soluciones, una función cada una |
+| [`algebra/unidad4.py`](algebra/unidad4.py) | Las soluciones de la unidad 4, una función cada una |
 | [`consultar.py`](consultar.py) | La consola |
 
 El evaluador trabaja con conjuntos, como en la teoría. Las filas nunca se repiten y su orden no importa. Cada operación devuelve otra relación, así que se pueden combinar. La división está escrita con su definición, `π(R) − π((π(R) × S) − R)`, la de la animación de arriba.
