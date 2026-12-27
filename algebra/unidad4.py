@@ -42,10 +42,11 @@ def ej1_03(db: DB) -> Relation:
 
 
 def ej1_04(db: DB) -> Relation:
-    """pi_sid(Catalog join red parts) intersection pi_sid(Catalog join green parts)
+    """Fixed: the delivery projects after the intersection, pi_sid(C intersection D).
+    That compares whole rows, and a red row never equals a green one, so the
+    result was always empty. The projection goes first:
 
-    The projection has to happen before the intersection: intersecting the
-    joined tuples would compare whole rows, and a red row never equals a green one.
+    pi_sid(Catalog join red parts) intersection pi_sid(Catalog join green parts)
     """
     a = db["Parts"].select(lambda t: t.color == "roja")
     b = db["Parts"].select(lambda t: t.color == "verde")
@@ -111,14 +112,17 @@ def ej1_11(db: DB) -> Relation:
 
     Y  <- pi_pid,cost(Catalog join sigma_sname='Yosemite Sham'(Proveedores))
     Y1 <- rho(pid1, cost1)(Y); Y2 <- rho(pid2, cost2)(Y)
-    pi_pid(Y) - pi_pid1(Y1 join_{cost1 < cost2} Y2)
+    pi_pid(Y - pi_pid1,cost1(Y1 join_{cost1 < cost2} Y2))
+
+    The difference is between (pid, cost) pairs: if two suppliers have that
+    name, the same part can have two prices and only one of them is the highest.
     """
     ys = db["Proveedores"].select(lambda t: t.sname == "Yosemite Sham")
     y = db["Catalog"].join(ys).project("pid", "cost")
     y1 = y.rename("pid1", "cost1")
     y2 = y.rename("pid2", "cost2")
-    cheaper = y1.theta_join(y2, lambda t: t.cost1 < t.cost2).project("pid1")
-    return y.project("pid") - cheaper
+    cheaper = y1.theta_join(y2, lambda t: t.cost1 < t.cost2).project("pid1", "cost1")
+    return (y - cheaper).project("pid")
 
 
 def ej1_12(db: DB) -> Relation:

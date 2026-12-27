@@ -4,7 +4,7 @@ Transcripción de la [carpeta manuscrita que entregó el grupo](../entrega-2026/
 
 Los ejercicios 3 y 5 también están programados en [`algebra/unidad4.py`](../algebra/unidad4.py). Los tests los evalúan sobre los mismos datos que las consultas SQL de la unidad 5 y comprueban que ambos den el mismo resultado.
 
-**Nombres.** En la carpeta se usó `idp`, `idpa` y `precio`. Acá se usan `sid`, `pid` y `cost`, que son los nombres del esquema SQL, para que las dos unidades se puedan comparar.
+**Nombres.** En la carpeta se usó `idp`, `idpa` y `precio`. Acá se usan `sid`, `pid` y `cost`, que son los nombres del esquema SQL, para que las dos unidades se puedan comparar. Por lo mismo, los valores son los de la guía de SQL: en la carpeta, la dirección del 3.3 es una de la Av. 9 de Julio, el proveedor del 3.11 es Juan García y el sueldo del 5.4 es 10.000.
 
 Las marcas al final de cada ejercicio significan:
 - ✏️ **corregido**: la entrega tenía un error y acá está la versión corregida.
@@ -36,7 +36,7 @@ Las consignas son las mismas que las de la unidad 5 ([`sql/proveedores`](../sql/
    $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'} \lor color=\text{'verde'}}(Parts)\big)$$
 3. Proveedores con alguna parte roja o que viven en la dirección pedida.
    $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'}}(Parts)\big) \cup \pi_{sid}\big(\sigma_{address=\text{'221 Packer Street'}}(Proveedores)\big)$$
-4. Proveedores con alguna parte roja **y** alguna verde. La proyección va antes de la intersección: si se intersecaran las tuplas completas, una fila roja nunca sería igual a una verde.
+4. Proveedores con alguna parte roja **y** alguna verde. ✏️ **corregido**: la entrega proyectaba después de intersecar, $\pi_{sid}(C \cap D)$. Así se comparan tuplas completas, y como una fila roja nunca es igual a una verde, el resultado queda siempre vacío. La proyección va antes:
    $$\pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'roja'}}(Parts)\big) \cap \pi_{sid}\big(Catalog \bowtie \sigma_{color=\text{'verde'}}(Parts)\big)$$
 5. Proveedores que proveen **todas** las partes. Es una división.
    $$\pi_{sid,pid}(Catalog) \div \pi_{pid}(Parts)$$
@@ -51,9 +51,9 @@ Las consignas son las mismas que las de la unidad 5 ([`sql/proveedores`](../sql/
    $$\pi_{sid_1, sid_2}\big(C_1 \bowtie_{pid_1 = pid_2 \ \land\ cost_1 > cost_2} C_2\big)$$
 10. Partes provistas por al menos dos proveedores distintos.
     $$\pi_{pid_1}\big(C_1 \bowtie_{pid_1 = pid_2 \ \land\ sid_1 \neq sid_2} C_2\big)$$
-11. Partes más caras de Yosemite Sham. ✏️ **corregido**: la entrega devolvía *todas* las partes de ese proveedor. El álgebra relacional no tiene `MAX`, pero "la más cara" equivale a "ninguna otra parte del mismo proveedor cuesta más":
+11. Partes más caras de Yosemite Sham. ✏️ **corregido**: la entrega devolvía *todas* las partes de ese proveedor. El álgebra relacional no tiene `MAX`, pero "la más cara" equivale a "ninguna otra cuesta más". La resta se hace entre pares $(pid, cost)$: si hay dos proveedores con ese nombre, una misma parte puede tener dos precios.
     $$Y \leftarrow \pi_{pid,cost}\big(Catalog \bowtie \sigma_{sname=\text{'Yosemite Sham'}}(Proveedores)\big)$$
-    $$\pi_{pid}(Y) - \pi_{pid_1}\big(\rho_{(pid_1,\ cost_1)}(Y) \bowtie_{cost_1 < cost_2} \rho_{(pid_2,\ cost_2)}(Y)\big)$$
+    $$\pi_{pid}\Big(Y - \pi_{pid_1,cost_1}\big(\rho_{(pid_1,\ cost_1)}(Y) \bowtie_{cost_1 < cost_2} \rho_{(pid_2,\ cost_2)}(Y)\big)\Big)$$
 12. Partes que todos los proveedores venden a menos de 200.
     $$\pi_{pid,sid}\big(\sigma_{cost<200}(Catalog)\big) \div \pi_{sid}(Proveedores)$$
 
