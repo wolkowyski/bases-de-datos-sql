@@ -121,7 +121,7 @@ Los clientes realizan pedidos y cada pedido incluye productos, con su cantidad.
 
 ## 4. Concesionaria
 
-Un cliente compra vehículos y cada venta se paga en uno o más pagos.
+Un cliente compra vehículos y puede pagar cada venta en varios pagos.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/unidad-2/der-4-phone-dark.svg">
