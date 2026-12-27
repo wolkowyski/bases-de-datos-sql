@@ -137,7 +137,7 @@ La agregación se resuelve sola en las tablas: el supervisor es una columna de `
 
 ## 5. Una discográfica
 
-> De cada músico se guarda `dni`, nombre, domicilio y teléfono; varios comparten domicilio, y ningún domicilio tiene más de un teléfono. Hay instrumentos, con su nombre y clave musical; álbumes, con título, fecha de copyright y formato, y canciones, con título y autor. Un músico toca varios instrumentos e interpreta varias canciones. Una canción está en un solo álbum, y cada álbum tiene un músico que lo produce.
+> De cada músico se guarda `dni`, nombre, domicilio y teléfono; varios comparten domicilio, y ningún domicilio tiene más de un teléfono. Hay instrumentos, con su nombre y clave musical; álbumes, con título, fecha de copyright y formato, y canciones, con título y autor. Un músico toca varios instrumentos e interpreta varias canciones. Una canción no puede estar en más de un álbum, y cada álbum tiene un músico que lo produce.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/unidad-2/der-g5-phone-dark.svg">

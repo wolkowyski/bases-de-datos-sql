@@ -817,7 +817,7 @@ Una venta es una factura donde está el artículo. La bisagra aparece en diez l�
 ```math
 \begin{aligned}
 J &\leftarrow \pi_{codfac}\big(\sigma_{fecha \geq \text{'2020-07-01'} \,\land\, fecha \leq \text{'2020-07-31'}}(\text{Facturas})\big) \\
-P &\leftarrow \pi_{codart,\,codfac}(\text{Lineas_fac}) \bowtie J \\
+P &\leftarrow \pi_{codart,\,codfac}(\text{Lineas}\_\text{fac}) \bowtie J \\
 C_k &\leftarrow \rho_{(a_k,\ f_k)}(P) \qquad k = 1, \dots, 10 \\
 S &\leftarrow C_1 \bowtie_{a_1 = a_2 \,\land\, f_1 < f_2} C_2 \bowtie \dots \bowtie_{a_9 = a_{10} \,\land\, f_9 < f_{10}} C_{10} \\
 &\pi_{codart,\,descrip}\big(\text{Articulos} \bowtie \rho_{(codart)}(\pi_{a_1}(S))\big)
@@ -1321,7 +1321,7 @@ GROUP BY D.idd, D.dnombre, D.presupuesto;
 > Con `ALOJAMIENTOS(cod_aloj, nombre, dir, tel, cant_habit, contacto)`, `ACTIVIDADES(cod_activ, nombre, descripción, nivel)` y `REALIZA_ACTIV(cod_aloj, cod_activ, fecha)`, ¿qué expresión da el código de los alojamientos que participan de «senderismo»?
 
 ```math
-\pi_{cod\_aloj}\big(\sigma_{nombre=\text{'senderismo'}}(\text{ACTIVIDADES}) \bowtie \text{REALIZA\_ACTIV}\big)
+\pi_{cod\_aloj}\big(\sigma_{nombre=\text{'senderismo'}}(\text{ACTIVIDADES}) \bowtie \text{REALIZA}\_\text{ACTIV}\big)
 ```
 
 Las dos relaciones comparten solo `cod_activ`. Si en la reunión se suma `ALOJAMIENTOS`, la expresión deja de servir: `ALOJAMIENTOS` y `ACTIVIDADES` tienen un atributo `nombre`, y la reunión natural pediría que el alojamiento se llame igual que la actividad.

@@ -6,7 +6,7 @@
 
 **The guides of six units, solved and explained: 18 entity-relationship models, relational algebra and 75 SQL queries.**
 
-A databases course, unit by unit. The queries and the tables run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
+Each unit has its page. The queries and the tables run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
 
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-windows-dark.svg"><img src="docs/img/en/download-windows-light.svg" alt="Install on Windows" height="46"></picture></a>
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-linux-dark.svg"><img src="docs/img/en/download-linux-light.svg" alt="Install on Linux" height="46"></picture></a>
@@ -42,7 +42,7 @@ A databases course, unit by unit. The queries and the tables run on SQLite and o
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What is inside
 
-| Unit | | What it has |
+| Unit | Topic | What it has |
 |:---:|---|---|
 | 1 | [Introduction to databases](docs/unidad-1-introduccion.md) | 9 questions: the levels of a database, the layers of a DBMS and transactions |
 | 2 | [Entity-relationship model](docs/unidad-2-modelo-entidad-relacion.md) | 18 scenarios with their diagram, how to read it and their tables in SQL |

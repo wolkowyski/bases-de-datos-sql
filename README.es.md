@@ -6,7 +6,7 @@
 
 **Las guías de seis unidades, resueltas y explicadas: 18 modelos entidad-relación, álgebra relacional y 75 consultas SQL.**
 
-La materia entera, unidad por unidad. Las consultas y las tablas corren en SQLite y en PostgreSQL,<br>y el álgebra relacional, en un evaluador escrito en Python.
+Cada unidad tiene su página. Las consultas y las tablas corren en SQLite y en PostgreSQL,<br>y el álgebra relacional, en un evaluador escrito en Python.
 
 <a href="#-instalación"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/download-windows-dark.svg"><img src="docs/img/es/download-windows-light.svg" alt="Instalar en Windows" height="46"></picture></a>
 <a href="#-instalación"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/es/download-linux-dark.svg"><img src="docs/img/es/download-linux-light.svg" alt="Instalar en Linux" height="46"></picture></a>
@@ -42,7 +42,7 @@ La materia entera, unidad por unidad. Las consultas y las tablas corren en SQLit
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> Qué hay
 
-| Unidad | | Qué tiene |
+| Unidad | Tema | Qué tiene |
 |:---:|---|---|
 | 1 | [Introducción a las bases de datos](docs/unidad-1-introduccion.md) | 9 preguntas: los niveles de una base, las capas de un SGBD y las transacciones |
 | 2 | [Modelo entidad-relación](docs/unidad-2-modelo-entidad-relacion.md) | 18 escenarios con su diagrama, cómo se lee y sus tablas en SQL |
