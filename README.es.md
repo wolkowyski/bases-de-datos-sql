@@ -207,7 +207,7 @@ Un vínculo de muchos a muchos con un atributo, el precio. Por eso `Catalog` es 
   <img src="docs/img/er-vuelos-light.svg" alt="Empleados y Avión se vinculan por Certificados, de muchos a muchos. Vuelos está solo" width="100%">
 </picture>
 
-`Vuelos` no tiene ningún vínculo con el resto. Las consultas lo relacionan comparando la distancia con la autonomía del avión. Un piloto es un empleado con al menos una certificación.
+`Vuelos` no tiene ningún vínculo con el resto. Las consultas lo relacionan comparando la distancia con la autonomía del avión. Un piloto es un empleado con al menos una certificación. La tabla `Avión` lleva tilde, como en la guía, y anda en los dos motores.
 
 `Vuelos(`<ins>`flno`</ins>`, from, to, distance, departs, arrives)` · `Avión(`<ins>`aid`</ins>`, aname, cruisingrange)` · `Empleados(`<ins>`eid`</ins>`, ename, salary)` · `Certificados(`<ins>`eid, aid`</ins>`)`
 

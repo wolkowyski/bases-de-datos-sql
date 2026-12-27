@@ -207,7 +207,7 @@ A many-to-many relationship with an attribute, the price. That is why `Catalog` 
   <img src="docs/img/er-vuelos-light.svg" alt="Empleados and Avión are related by Certificados, many to many. Vuelos stands alone" width="100%">
 </picture>
 
-`Vuelos` has no relationship with the rest. The queries link it by comparing the distance with the range of the aircraft. A pilot is an employee with at least one certification.
+`Vuelos` has no relationship with the rest. The queries link it by comparing the distance with the range of the aircraft. A pilot is an employee with at least one certification. The table `Avión` has its accent, as in the guide, and works on both engines.
 
 `Vuelos(`<ins>`flno`</ins>`, from, to, distance, departs, arrives)` · `Avión(`<ins>`aid`</ins>`, aname, cruisingrange)` · `Empleados(`<ins>`eid`</ins>`, ename, salary)` · `Certificados(`<ins>`eid, aid`</ins>`)`
 
