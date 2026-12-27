@@ -1,5 +1,5 @@
 -- Flights, aircraft, certifications and employees (Guia TP SQL, exercise 2).
--- "from" and "to" are reserved words in SQL, so they must always be quoted.
+-- "from" and "to" are reserved words in SQL, so they are always quoted.
 CREATE TABLE Vuelos (
     flno     INTEGER     PRIMARY KEY,
     "from"   VARCHAR(40) NOT NULL,

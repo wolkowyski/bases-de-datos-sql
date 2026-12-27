@@ -1,4 +1,5 @@
 -- Students, classes, enrollments and faculty (Guia TP SQL, exercise 3).
+-- Class.name says NOT NULL because SQLite lets a NULL into a text primary key.
 CREATE TABLE Student (
     snum  INTEGER     PRIMARY KEY,
     sname VARCHAR(40) NOT NULL,
@@ -14,7 +15,7 @@ CREATE TABLE Faculty (
 );
 
 CREATE TABLE Class (
-    name     VARCHAR(40) PRIMARY KEY,
+    name     VARCHAR(40) NOT NULL PRIMARY KEY,
     meets_at VARCHAR(20) NOT NULL,
     room     VARCHAR(10) NOT NULL,
     fid      INTEGER     NOT NULL REFERENCES Faculty (fid)

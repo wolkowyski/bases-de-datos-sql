@@ -1,9 +1,8 @@
 -- 4.a Liste los nombres y las edades de cada empleado que trabaja tanto en el
 -- departamento de Hardware como en el de Software.
---
--- Changed from the delivery: The subqueries now return W.eid. The delivered
--- version returned W.did, so it compared employee ids with department ids.
 
+-- Each subquery gives the employees of one department. The employee has to be in
+-- both, so one WHERE with the two names would not work: each row has one.
 SELECT E.ename, E.age
 FROM Emp E
 WHERE E.eid IN (

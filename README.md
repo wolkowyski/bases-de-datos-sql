@@ -1,292 +1,338 @@
-# Bases de Datos · Guía de SQL y álgebra relacional
+<div align="center">
 
-[![SQL](https://img.shields.io/badge/SQL-PostgreSQL%2017%20%C2%B7%2019%20%2B%20SQLite-336791?style=flat&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://github.com/wolkowyski/bases-de-datos-sql/actions/workflows/tests.yml/badge.svg)](https://github.com/wolkowyski/bases-de-datos-sql/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+<img src="docs/img/logo.svg" alt="Logo: the division sign made with the shapes of an entity-relationship diagram. The bar is an entity called SQL and the two dots are its attributes" width="170">
 
-Trabajos prácticos de **Bases de Datos** (UTN FRRe, 2026): modelo entidad-relación, álgebra relacional y SQL.
+# Databases: solved coursework
 
-Este repositorio contiene:
-- Las **39 consultas** de la guía de SQL. Corren sobre esquemas con datos de prueba, en **SQLite y PostgreSQL**, y cada resultado se compara con uno calculado a mano.
-- Las soluciones de **álgebra relacional**, programadas en Python. Los tests comprueban que dan el mismo resultado que las consultas SQL equivalentes.
+**The guides of six units, solved and explained: 18 entity-relationship models, relational algebra and 75 SQL queries.**
 
-Trabajo del **Grupo 20**, del que formé parte (Braian Wolkowyski).
+Each unit has its page. The queries and the tables run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
 
-📄 [Guía de SQL (consigna)](doc/consigna/Guia_TP_SQL.pdf) · 🧮 [Álgebra relacional transcripta](doc/unidad-4-algebra-relacional.md)
+<a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-windows-dark.svg"><img src="docs/img/en/download-windows-light.svg" alt="Install on Windows" height="46"></picture></a>
+<a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-linux-dark.svg"><img src="docs/img/en/download-linux-light.svg" alt="Install on Linux" height="46"></picture></a>
 
-> Las tres carpetas **tal cual se entregaron** están en [`entrega-2026/`](entrega-2026) (tag [`entrega-2026`](https://github.com/wolkowyski/bases-de-datos-sql/tree/entrega-2026)). Las consultas de [`sql/`](sql) son las de la entrega, salvo cinco que tenían errores ([qué cambió](#qué-cambió-respecto-de-la-entrega)).
+<a href="https://github.com/wolkowyski/bases-de-datos-sql/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/wolkowyski/bases-de-datos-sql/tests.yml?branch=main&style=flat-square&label=tests" alt="tests"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6e7681?style=flat-square" alt="license: MIT"></a>
 
----
+<img src="https://img.shields.io/badge/PostgreSQL%2017%20%C2%B7%2019-336791?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 17 · 19">
+<img src="https://img.shields.io/badge/SQLite-0F5C88?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
+<img src="https://img.shields.io/badge/Python%203.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
 
-## Qué hay
+**English** · [Español](README.es.md)
 
-| Unidad | Tema | Qué se entregó | Qué hay en el repo |
-|---|---|---|---|
-| 2 | Modelo entidad-relación | 8 diagramas ([PDF](entrega-2026/Carpeta%20TP%20Unidad%202%20-%20Modelo%20entidad-relaci%C3%B3n.pdf)) | [Abajo](#unidad-2-modelo-entidad-relación) están el índice y dos de los diagramas. |
-| 4 | Álgebra relacional | Carpeta manuscrita ([PDF](entrega-2026/Carpeta%20TP%20Unidad%204%20-%20%C3%81lgebra%20relacional.pdf)) | La carpeta [transcripta con notación matemática](doc/unidad-4-algebra-relacional.md) y [programada en Python](algebra/unidad4.py), con tests. |
-| 5 | SQL | 39 consultas ([PDF](entrega-2026/Carpeta%20TP%20Unidad%205%20-%20SQL.pdf)) | [Un archivo por consulta](sql), cada uno con el enunciado, más los esquemas y los datos de prueba. |
+[What is inside](#-what-is-inside) &nbsp;·&nbsp;
+[Installation](#-installation) &nbsp;·&nbsp;
+[The units](#-the-units) &nbsp;·&nbsp;
+[The schemas](#-the-schemas) &nbsp;·&nbsp;
+[How it works](#-how-it-works) &nbsp;·&nbsp;
+[Questions](#-questions) &nbsp;·&nbsp;
+[Contributing](#-contributing) &nbsp;·&nbsp;
+[The group](#-the-group)
 
-## Probarlo
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/division-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/en/division-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/division-dark.svg">
+  <img src="docs/img/en/division-light.svg" alt="The relational division step by step. Five suppliers sell something; with two red parts there should be ten pairs, and five are missing. Suppliers 2, 4 and 5 have a gap. The other two, 1 and 3, sell every red part" width="100%">
+</picture>
 
-Solo hace falta Python 3.10 o posterior; no hay que instalar nada:
+<sub>The relational division, with the data of exercise 1.6. The boxed suppliers are the answer.</sub>
 
-```text
-> py consultar.py vuelos/d
-== vuelos/d
-2.d Identifique los vuelos que pueden ser piloteados por cada piloto cuyo salario sea mayor a $100,000.
+</div>
 
--- A flight qualifies when there is no well-paid pilot who cannot fly it.
--- Only employees with a certification are pilots (Diego earns 150,000 but is
--- not a pilot, so he must not be counted).
-SELECT V.flno
-FROM Vuelos V
-WHERE NOT EXISTS (
-    SELECT 1
-    FROM Empleados E
-    WHERE E.salary > 100000
-      AND E.eid IN (SELECT eid FROM Certificados)
-      AND NOT EXISTS (
-          SELECT 1
-          FROM Certificados C
-          JOIN Avión A ON A.aid = C.aid
-          WHERE C.eid = E.eid
-            AND A.cruisingrange >= V.distance
-      )
-);
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What is inside
 
- flno
- ----
- 101
- 103
- 104
- 106
- (4 filas)
+| Unit | Topic | What it has |
+|:---:|---|---|
+| 1 | [Introduction to databases](docs/unidad-1-introduccion.md) | 9 questions: the levels of a database, the layers of a DBMS and transactions |
+| 2 | [Entity-relationship model](docs/unidad-2-modelo-entidad-relacion.md) | 18 scenarios with their diagram, how to read it and their tables in SQL |
+| 3 | [The relational model](docs/unidad-3-modelo-relacional.md) | 8 exercises on keys, the rules to go from a diagram to the tables, and [normalization](docs/unidad-3-normalizacion.md) in four examples |
+| 4 | [Relational algebra](docs/unidad-4-algebra-relacional.md) | 36 exercises step by step, with the result of each expression |
+| 5 | [SQL](docs/unidad-5-sql.md) | 39 queries, each one with its reasoning and its rows |
+| 6 | [Storage and access to the data](docs/unidad-6-almacenamiento.md) | 12 questions: disks, files and indexes |
+| + | [Practice](docs/practica.md) | 36 more exercises on four new databases, in SQL and in algebra |
 
- Álgebra relacional (unidad 4): 4 filas, igual que SQL
+Three of the units meet in the same data. This is exercise 1.1, from the diagram to the answer:
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/units-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/en/units-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/en/units-dark.svg">
+  <img src="docs/img/en/units-light.svg" alt="Which suppliers sell a red part, in the three units: the diagram with Proveedores, Catalog and Parts; four steps of relational algebra; and the SQL query. The answer is Big Red Tool, Perfunctory Parts and Yosemite Sham" width="100%">
+</picture>
+
+The pages of each unit are in Spanish, like the assignments.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/install-dark.svg"><img src="docs/img/icons/install-light.svg" alt="" width="26" align="absmiddle"></picture> Installation
+
+You only need [Python](https://www.python.org/downloads/) 3.10 or newer. SQLite comes with it.
+
+<details open>
+<summary><b>Windows</b></summary>
+
+```powershell
+git clone https://github.com/wolkowyski/bases-de-datos-sql.git
+cd bases-de-datos-sql
+py consultar.py proveedores/06
 ```
 
-Cómo usarlo:
-- `py consultar.py` lista todos los ejercicios.
-- `py consultar.py universidad` muestra todos los ejercicios de un esquema.
-- En Linux o macOS se usa `python3` en lugar de `py`.
+Without Git, [download the ZIP](https://github.com/wolkowyski/bases-de-datos-sql/archive/refs/heads/main.zip), extract it and open a terminal in its folder.
 
-## Los esquemas
+</details>
 
-Son los de la guía (tomados del libro de Ramakrishnan y Gehrke), con los nombres de tablas y columnas de la consigna. Cada esquema tiene su [`esquema.sql`](sql/proveedores/esquema.sql) y su [`datos.sql`](sql/proveedores/datos.sql).
-
-```mermaid
-erDiagram
-    Proveedores ||--o{ Catalog : vende
-    Parts ||--o{ Catalog : "se vende en"
-    Proveedores {
-        int sid PK
-        string sname
-        string address
-    }
-    Parts {
-        int pid PK
-        string pname
-        string color
-    }
-    Catalog {
-        int sid PK, FK
-        int pid PK, FK
-        numeric cost
-    }
-```
-
-```mermaid
-erDiagram
-    Empleados ||--o{ Certificados : tiene
-    Avion ||--o{ Certificados : habilita
-    Vuelos {
-        int flno PK
-        string from
-        string to
-        int distance
-        time departs
-        time arrives
-    }
-    Avion {
-        int aid PK
-        string aname
-        int cruisingrange
-    }
-    Certificados {
-        int eid PK, FK
-        int aid PK, FK
-    }
-    Empleados {
-        int eid PK
-        string ename
-        int salary
-    }
-```
-
-```mermaid
-erDiagram
-    Faculty ||--o{ Class : dicta
-    Class ||--o{ Inscripto : tiene
-    Student ||--o{ Inscripto : cursa
-    Student {
-        int snum PK
-        string sname
-        string major
-        string level
-        int age
-    }
-    Class {
-        string name PK
-        string meets_at
-        string room
-        int fid FK
-    }
-    Inscripto {
-        int snum PK, FK
-        string cname PK, FK
-    }
-    Faculty {
-        int fid PK
-        string fname
-        int deptid
-    }
-```
-
-```mermaid
-erDiagram
-    Emp ||--o{ Works : trabaja
-    Dept ||--o{ Works : emplea
-    Emp ||--o{ Dept : gerencia
-    Emp {
-        int eid PK
-        string ename
-        int age
-        numeric salary
-    }
-    Works {
-        int eid PK, FK
-        int did PK, FK
-        int pct_time
-    }
-    Dept {
-        int did PK
-        string dname
-        numeric budget
-        int managerid FK
-    }
-```
-
-En `Vuelos`, las columnas `from` y `to` son palabras reservadas de SQL, así que siempre van entre comillas dobles (`V."from"`). La tabla `Avión` lleva tilde en el esquema, igual que en la consigna; en los diagramas figura sin tilde para que se vean bien.
-
-## Cómo se prueba
-
-1. **Datos pensados para cada consulta.** Para que una consulta mal hecha no pueda dar el resultado correcto por casualidad, cada `datos.sql` está armado de modo que cada consulta tenga una respuesta no trivial. Incluye los casos borde:
-   - dos partes empatadas como las más caras;
-   - un proveedor que solo cumple el ejercicio 1.3 por su dirección;
-   - un empleado que gana más de 100.000 pero no es piloto;
-   - un profesor que no dicta ninguna clase;
-   - un empate entre dos niveles para la misma edad.
-
-   Cada archivo explica sus casos en un comentario al principio.
-2. **Resultado esperado calculado a mano**, en [`tests/esperado.py`](tests/esperado.py), sin mirar las consultas.
-3. **Cada consulta corre en SQLite y en PostgreSQL.** El CI prueba PostgreSQL 19 (con Python 3.15) y PostgreSQL 17 (con Python 3.10, el mínimo). Se compara como multiconjunto, así que si una consulta devuelve una fila repetida, el test falla.
-4. **El álgebra relacional da lo mismo.** Las 20 expresiones de la unidad 4 (proveedores y vuelos) se evalúan sobre los mismos datos con un [evaluador propio](algebra/relacional.py) (σ, π, ρ, ⋈, ×, ∪, ∩, − y ÷), y se comparan con el mismo resultado esperado.
-
-```mermaid
-flowchart LR
-    D[("datos.sql<br/>casos borde")] --> S["consultas SQL<br/>SQLite y PostgreSQL"]
-    D --> A["álgebra relacional<br/>evaluador en Python"]
-    E["tests/esperado.py<br/>calculado a mano"]
-    S -- "¿mismo multiconjunto?" --> E
-    A -- "¿mismo conjunto?" --> E
-```
-
-Ninguno de esos tres caminos (cálculo a mano, SQL y álgebra) depende de los otros, y los tres coinciden. También comprobé que los tests fallan con las cinco consultas de la entrega que tenían errores.
+<details>
+<summary><b>Linux</b></summary>
 
 ```bash
-pip install -r requirements-test.txt
-python -m pytest                     # solo SQLite
-pip install ruff==0.17.6 && ruff check .   # lint, igual que el CI
-
-# También en PostgreSQL:
-docker run -d --rm --name bd -e POSTGRES_PASSWORD=bd -p 5432:5432 postgres:19
-PG_DSN=postgresql://postgres:bd@localhost:5432/postgres python -m pytest
+git clone https://github.com/wolkowyski/bases-de-datos-sql.git
+cd bases-de-datos-sql
+python3 consultar.py proveedores/06
 ```
 
-Para cargar un esquema a mano y hacer consultas propias en PostgreSQL:
+</details>
+
+<details>
+<summary><b>On PostgreSQL, with Docker</b></summary>
+
+The commands are the same on both systems. The last one opens a console to write your own queries.
 
 ```bash
-psql -h localhost -U postgres -f sql/proveedores/esquema.sql -f sql/proveedores/datos.sql
+docker run -d --rm --name bd -e POSTGRES_PASSWORD=bd postgres:19
+docker cp sql bd:/sql
+docker exec bd psql -U postgres -f /sql/proveedores/esquema.sql -f /sql/proveedores/datos.sql
+docker exec bd psql -U postgres -f /sql/proveedores/consultas/06.sql
+docker exec -it bd psql -U postgres
 ```
 
-## Qué cambió respecto de la entrega
+`docker stop bd` turns it off and deletes it.
 
-**SQL.** Cada archivo modificado lo explica en su encabezado.
+</details>
 
-| Ejercicio | Problema en la entrega | Corrección |
-|---|---|---|
-| [1.9](sql/proveedores/consultas/09.sql) | Cada par de proveedores aparecía una vez por cada parte en la que el primero es más caro. | `SELECT DISTINCT`. |
-| [2.c](sql/vuelos/consultas/c.sql) | `V.from` y `V.to` sin comillas: son palabras reservadas y la consulta no corría. | `V."from"`, `V."to"`. |
-| [2.d](sql/vuelos/consultas/d.sql) | Listaba cada par (piloto, vuelo). La consigna pide los vuelos que puede pilotear *cada* piloto bien pago, que es una división. Así lo resolvió el grupo en álgebra relacional. | División con doble `NOT EXISTS`. Solo cuentan como pilotos los empleados con alguna certificación. |
-| [3.d](sql/universidad/consultas/d.sql) | Listaba los profesores con alguna clase, sin comprobar que dictaran en *todas* las aulas. | División con `NOT EXISTS (… EXCEPT …)`. |
-| [4.a](sql/empresa/consultas/a.sql) | Las subconsultas devolvían `W.did` en lugar de `W.eid`, así que comparaban ids de empleados con ids de departamentos. | `W.eid`. |
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/features-dark.svg"><img src="docs/img/icons/features-light.svg" alt="" width="26" align="absmiddle"></picture> The units
 
-**Álgebra relacional.** Los detalles están en la [transcripción](doc/unidad-4-algebra-relacional.md).
-- **3.11** se corrigió: la entrega devolvía todas las partes de Yosemite Sham, no las más caras.
-- **5.4** se corrigió: dividía por todos los empleados que ganan más de 100.000. Basta uno que no sea piloto para que el resultado quede vacío.
-- **3.7** se agregó: no estaba en la carpeta.
-- **5.9** se agregó: la carpeta decía que no se puede expresar, pero contar hasta un número fijo sí se puede.
+### Unit 2: how is a scenario modeled?
 
-**Una aclaración.** La consigna del 3.h en español es ambigua: dice "que *toma* clases en el aula R128". Se mantuvo la interpretación del grupo, que cuenta las clases que cada profesor dicta en esa aula. El enunciado original del libro pide los profesores que dictan *solamente* en R128.
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/unidad-2/der-5-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/unidad-2/der-5-dark.svg">
+  <img src="docs/img/unidad-2/der-5-light.svg" alt="Diagram of a hospital: doctors, nurses and administrative staff are kinds of staff, and each one has its own relationship with the patients" width="100%">
+</picture>
 
-## Unidad 2: modelo entidad-relación
+Entities in blue, relationships in red and hierarchies in green. A thick line means that every element takes part, and the arrow with a 1, that it does so only once: each patient is registered by exactly one administrative employee.
 
-La carpeta tiene 8 diagramas en notación de Chen:
-
-| N.º | Dominio | Qué modela |
-|---|---|---|
-| 1 | Universidad | Vínculo ternario *Dicta* entre Profesor, Curso y Aula, en tres versiones (sin atributos, con atributos y con participación total). |
-| 2 | Empresa | Empleados con autorrelación *Supervisa*; clientes y proyectos. |
-| 3 | Ventas | Cliente, Pedido y Producto, con la cantidad como atributo del vínculo *Incluye*. |
-| 4 | Concesionaria | Venta, Vehículo y Cliente; Pago como entidad débil de Venta. |
-| 5 | Hospital | Jerarquía *ES* de Personal (Doctor, Enfermero, Administrativo) y sus vínculos con Paciente. |
-| 6 | Facultad | Profesor, Curso y Facultad; Curso especializado en Grado y Posgrado. |
-| 7 | Facultad | El 6 más Estudiante y Evaluaciones. |
-| 10 | Streaming | Usuarios, planes, dispositivos y contenidos; Película y Serie como especialización, y Episodio y Lista como entidades débiles. |
-
-| Hospital (5) | Streaming (10) |
+| Page | Scenarios |
 |---|---|
-| ![DER del hospital](capturas/der-5-hospital.png) | ![DER de la plataforma de streaming](capturas/der-10-streaming.png) |
+| **[The coursework](docs/unidad-2-modelo-entidad-relacion.md)** | [University](docs/unidad-2-modelo-entidad-relacion.md#1-universidad) · [Company](docs/unidad-2-modelo-entidad-relacion.md#2-empresa) · [Sales](docs/unidad-2-modelo-entidad-relacion.md#3-ventas) · [Car dealer](docs/unidad-2-modelo-entidad-relacion.md#4-concesionaria) · [Hospital](docs/unidad-2-modelo-entidad-relacion.md#5-hospital) · [Faculty](docs/unidad-2-modelo-entidad-relacion.md#6-facultad) · [Faculty with exams](docs/unidad-2-modelo-entidad-relacion.md#7-facultad-con-evaluaciones) · [Streaming](docs/unidad-2-modelo-entidad-relacion.md#10-plataforma-de-streaming) |
+| **[The guide](docs/unidad-2-guia.md)** | [Who teaches what](docs/unidad-2-guia.md#2-quién-dicta-qué) · [Research projects](docs/unidad-2-guia.md#3-proyectos-de-investigación) · [Employees and children](docs/unidad-2-guia.md#4-empleados-departamentos-e-hijos) · [Record label](docs/unidad-2-guia.md#5-una-discográfica) · [Airport](docs/unidad-2-guia.md#6-el-aeropuerto) · [Pharmacies](docs/unidad-2-guia.md#7-farmacias) · [Art gallery](docs/unidad-2-guia.md#8-una-galería-de-arte) |
+| **[Larger ones](docs/unidad-2-mas-escenarios.md)** | [Online bookshop](docs/unidad-2-mas-escenarios.md#una-librería-por-internet) · [Building administration](docs/unidad-2-mas-escenarios.md#una-administradora-de-consorcios) · [NGOs](docs/unidad-2-mas-escenarios.md#organizaciones-no-gubernamentales) |
 
-## Estructura
+Each scenario ends in [an SQL file](sql/modelos) that creates its tables. The tests check that they reject what the scenario does not allow, such as paying with the card of someone else.
 
-```text
-entrega-2026/         las tres carpetas tal como se entregaron (PDF)
-doc/
-  consigna/           guía de SQL de la cátedra
-  unidad-4-algebra-relacional.md
-sql/
-  proveedores/        esquema.sql, datos.sql y consultas/01.sql … 12.sql
-  vuelos/             consultas/a.sql … j.sql
-  universidad/        consultas/a.sql … k.sql
-  empresa/            consultas/a.sql … f.sql
-algebra/
-  relacional.py       evaluador de álgebra relacional
-  unidad4.py          las soluciones de la unidad 4
-tests/                resultados esperados y tests (pytest)
-motor.py              carga los esquemas y corre las consultas en SQLite
-consultar.py          herramienta de consola
+### Unit 4: how do you ask for "every"?
+
+*Suppliers that sell every red part* is a division, and SQL has no operator for it. Several exercises are like this. There are three ways to write them here.
+
+**Counting.** The supplier sells as many red parts as there are:
+
+```sql
+SELECT c.sid
+FROM Catalog c
+INNER JOIN Parts pt ON c.pid = pt.pid
+WHERE pt.color = 'roja'
+GROUP BY c.sid
+HAVING COUNT(DISTINCT c.pid) = (SELECT COUNT(*) FROM Parts WHERE color = 'roja');
 ```
 
-## Límites
+**With a double negation.** There is no red part that the supplier does not sell:
 
-- **El álgebra no cubre toda la guía.** Las 20 expresiones son las de la unidad 4, sobre los esquemas de proveedores y vuelos. Las consultas de universidad y empresa, y las de vuelos con agregaciones (`COUNT`, `SUM`, `MAX`), se comprueban solo contra el resultado calculado a mano: el álgebra relacional básica no tiene agregación.
-- **Datos chicos a propósito.** Cada tabla tiene pocas filas, elegidas para los casos borde. Sirven para comprobar que las consultas son correctas, no para medir rendimiento ni comparar planes de ejecución.
-- **Dos motores.** Las consultas se prueban en SQLite y PostgreSQL. No se probaron en otros motores. Por ejemplo, MySQL solo acepta las comillas dobles de `"from"` y `"to"` si se activa el modo `ANSI_QUOTES`.
-- **El evaluador es didáctico.** Trabaja con conjuntos en memoria y evalúa las expresiones tal como están escritas, sin optimizarlas.
-- **Los diagramas entidad-relación son imágenes.** Están en el PDF de la entrega (y dos en `capturas/`); no hay un esquema SQL derivado de ellos ni nada que los compruebe automáticamente.
+```sql
+SELECT p.sid
+FROM Proveedores p
+WHERE NOT EXISTS (
+    SELECT pt.pid FROM Parts pt WHERE pt.color = 'roja'
+    EXCEPT
+    SELECT c.pid FROM Catalog c WHERE c.sid = p.sid
+);
+```
 
-## Licencia
+**In relational algebra,** where the division does exist. This is the evaluator of the repo:
 
-El código y las consultas tienen licencia [MIT](LICENSE). La [guía de SQL](doc/consigna/Guia_TP_SQL.pdf) es material de la cátedra y se incluye como referencia. Los esquemas y los enunciados son los del libro *Sistemas de Gestión de Bases de Datos* (Ramakrishnan y Gehrke, 3.ª ed.). Los datos de prueba son propios.
+```python
+>>> import motor
+>>> db = motor.relations(motor.sqlite_connection("proveedores"))
+>>> red = db["Parts"].select(lambda p: p.color == "roja").project("pid")
+>>> db["Catalog"].project("sid", "pid") / red
+Relation(('sid',), [(1,), (3,)])
+```
+
+The animation at the top follows that division step by step. The page of the unit has [the rest of the exercises](docs/unidad-4-algebra-relacional.md), and also what the algebra cannot do: add up a column, or find who is certified for the most aircraft.
+
+### Unit 5: what does each query answer?
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/query-phone-dark.webp">
+  <source media="(max-width: 600px)" srcset="docs/img/query-phone-light.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/query-dark.webp">
+  <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lists the exercises. Then vuelos/i and proveedores/06 show their statement, their SQL, the rows and the line that says that the relational algebra gives the same" width="100%">
+</picture>
+
+`consultar.py` shows the statement, the query and its rows. Half of the exercises are also solved in relational algebra, and it says whether both give the same. Every query is explained in [unit 5](docs/unidad-5-sql.md) or in [the practice](docs/practica.md).
+
+### Where is the SQL?
+
+Each query and each model is a text file that you can open, change and run again:
+
+| Folder | What it has |
+|---|---|
+| `sql/<schema>/consultas/` | 75 files, one for each query, with its statement at the top |
+| `sql/<schema>/esquema.sql` and `datos.sql` | The tables and the sample data of the eight schemas |
+| [`sql/modelos/`](sql/modelos) | 24 files: the tables of the scenarios of units 2 and 3, and the four examples of normalization |
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> The schemas
+
+The four of the SQL guide, in the same notation as unit 2. Each one has its sample data, chosen so that every question has an answer worth looking at. [The four of the practice](docs/practica.md) are on their page.
+
+<details open>
+<summary><b>Suppliers and parts</b></summary>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/er-proveedores-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/er-proveedores-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/er-proveedores-dark.svg">
+  <img src="docs/img/er-proveedores-light.svg" alt="Proveedores and Parts are related by Catalog, many to many, with the attribute cost" width="100%">
+</picture>
+
+A many-to-many relationship with an attribute, the price. That is why `Catalog` is a table of its own and its key is the pair.
+
+`Proveedores(`<ins>`sid`</ins>`, sname, address)` · `Parts(`<ins>`pid`</ins>`, pname, color)` · `Catalog(`<ins>`sid, pid`</ins>`, cost)`
+
+[`esquema.sql`](sql/proveedores/esquema.sql) · [`datos.sql`](sql/proveedores/datos.sql) · [queries](sql/proveedores/consultas)
+
+</details>
+
+<details>
+<summary><b>Flights and pilots</b></summary>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/er-vuelos-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/er-vuelos-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/er-vuelos-dark.svg">
+  <img src="docs/img/er-vuelos-light.svg" alt="Empleados and Avión are related by Certificados, many to many. Vuelos stands alone" width="100%">
+</picture>
+
+`Vuelos` has no relationship with the rest. The queries link it by comparing the distance with the range of the aircraft. A pilot is an employee with at least one certification. The table `Avión` has its accent, as in the guide, and works on both engines.
+
+`Vuelos(`<ins>`flno`</ins>`, from, to, distance, departs, arrives)` · `Avión(`<ins>`aid`</ins>`, aname, cruisingrange)` · `Empleados(`<ins>`eid`</ins>`, ename, salary)` · `Certificados(`<ins>`eid, aid`</ins>`)`
+
+[`esquema.sql`](sql/vuelos/esquema.sql) · [`datos.sql`](sql/vuelos/datos.sql) · [queries](sql/vuelos/consultas)
+
+</details>
+
+<details>
+<summary><b>Students and classes</b></summary>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/er-universidad-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/er-universidad-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/er-universidad-dark.svg">
+  <img src="docs/img/er-universidad-light.svg" alt="Student and Class are related by Inscripto, many to many. Each Class has exactly one Faculty, through Dicta" width="100%">
+</picture>
+
+Each class always has one teacher, so `Dicta` needs no table: it is the column `fid` of `Class`.
+
+`Student(`<ins>`snum`</ins>`, sname, major, level, age)` · `Class(`<ins>`name`</ins>`, meets_at, room, fid)` · `Inscripto(`<ins>`snum, cname`</ins>`)` · `Faculty(`<ins>`fid`</ins>`, fname, deptid)`
+
+[`esquema.sql`](sql/universidad/esquema.sql) · [`datos.sql`](sql/universidad/datos.sql) · [queries](sql/universidad/consultas)
+
+</details>
+
+<details>
+<summary><b>Employees and departments</b></summary>
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/er-empresa-phone-dark.svg">
+  <source media="(max-width: 600px)" srcset="docs/img/er-empresa-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/er-empresa-dark.svg">
+  <img src="docs/img/er-empresa-light.svg" alt="Emp and Dept are related by Works, many to many, with the attribute pct_time, and by Gerencia: each Dept has exactly one manager" width="100%">
+</picture>
+
+Two relationships between the same entities. Working in a department is many to many, with a percentage of the time. Each department, instead, has one manager, in the column `managerid`.
+
+`Emp(`<ins>`eid`</ins>`, ename, age, salary)` · `Works(`<ins>`eid, did`</ins>`, pct_time)` · `Dept(`<ins>`did`</ins>`, dname, budget, managerid)`
+
+[`esquema.sql`](sql/empresa/esquema.sql) · [`datos.sql`](sql/empresa/datos.sql) · [queries](sql/empresa/consultas)
+
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/how-dark.svg"><img src="docs/img/icons/how-light.svg" alt="" width="26" align="absmiddle"></picture> How it works
+
+| File | What it does |
+|---|---|
+| [`motor.py`](motor.py) | Loads a schema with its data in SQLite, in memory, and runs a query |
+| [`algebra/relacional.py`](algebra/relacional.py) | The evaluator: a relation is a set of tuples with named attributes, and σ, π, ρ, ⋈, ×, ∪, ∩, − and ÷ are its operations |
+| [`algebra/unidad4.py`](algebra/unidad4.py), [`practica.py`](algebra/practica.py) | The solutions, one function each |
+| [`consultar.py`](consultar.py) | The console |
+
+The evaluator works with sets, as in the theory. Rows are never repeated and their order does not matter. Each operation returns another relation, so they can be combined. The division is written with its definition, `π(R) − π((π(R) × S) − R)`, the one of the animation at the top.
+
+<details>
+<summary><b>Commands of consultar.py</b></summary>
+
+| Command | What it shows |
+|---|---|
+| `py consultar.py` | The 75 exercises, with their statements |
+| `py consultar.py vuelos` | All the exercises of a schema: `proveedores`, `vuelos`, `universidad`, `empresa`, `musica`, `futbol`, `facturacion` or `rrhh` |
+| `py consultar.py vuelos/d` | One exercise |
+
+On Linux, `python3` instead of `py`. It ends with code 1 if the exercise does not exist.
+
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/questions-dark.svg"><img src="docs/img/icons/questions-light.svg" alt="" width="26" align="absmiddle"></picture> Questions
+
+<details>
+<summary><b>Can I try it with other data?</b></summary>
+
+Yes. Change the `datos.sql` of a schema and run `consultar.py` again: it loads everything from the start each time.
+
+</details>
+
+<details>
+<summary><b>Do both engines always give the same?</b></summary>
+
+With the data of the repo, yes. There is one difference to keep in mind: `LIKE` ignores capital letters in SQLite and not in PostgreSQL, so an aircraft called `boeing 737`, in lower case, would only be a Boeing in SQLite.
+
+</details>
+
+<details>
+<summary><b>Does it run on MySQL?</b></summary>
+
+It was not tried. The quotes of `"from"` and `"to"` would need the mode `ANSI_QUOTES`.
+
+</details>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/dev-dark.svg"><img src="docs/img/icons/dev-light.svg" alt="" width="26" align="absmiddle"></picture> Contributing
+
+```bash
+python3 -m pip install -r requirements-test.txt
+python3 -m pytest
+python3 -m ruff check .
+```
+
+That runs the 464 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, the constraints of the models, and that the pages show what the code gives. With the variable `PG_DSN` they are 675, because the SQL also runs on PostgreSQL:
+
+```bash
+docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19
+PG_DSN=postgresql://postgres:bd@127.0.0.1:55432/postgres python3 -m pytest
+```
+
+In PowerShell, write `$env:PG_DSN = "postgresql://…"` first and then `py -m pytest`. Use an empty database: the tests delete and create a schema with the name of each folder of `sql/`. GitHub Actions runs them with each change, on Linux with PostgreSQL 17 and 19, and on Windows with SQLite.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/report-dark.svg"><img src="docs/img/icons/report-light.svg" alt="" width="26" align="absmiddle"></picture> The group
+
+Group 20 did the coursework of units 2, 4 and 5 for *Bases de Datos* (Databases), Information Systems Engineering, UTN Facultad Regional Resistencia, 2026. We are Ulises Benjamín Aguirre, Gustavo Félix Fernández Calvi, Lautaro Adrián Gómez Basto, Guillermo Claudio Emmanuel Husak, José Andrés Markiewicz and [Braian Leonel Wolkowyski](https://github.com/wolkowyski), who added the other guides and the practice afterwards.
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/license-dark.svg"><img src="docs/img/icons/license-light.svg" alt="" width="26" align="absmiddle"></picture> License
+
+[MIT](LICENSE) © 2026 the six members of Group 20. It does not cover the [SQL guide](docs/consigna/Guia_TP_SQL.pdf), which belongs to the course. The statements come from the guides of the course and, most of them, from *Database Management Systems*, by Ramakrishnan and Gehrke. The sample data is ours.

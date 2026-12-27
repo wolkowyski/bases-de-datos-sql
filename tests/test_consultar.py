@@ -1,4 +1,6 @@
 """Tests for the console tool (consultar.py)."""
+import pytest
+
 import consultar
 import motor
 
@@ -9,10 +11,13 @@ def test_count_rows_uses_singular_for_one_row():
     assert consultar.count_rows(4) == "4 filas"
 
 
-def test_lists_every_exercise(capsys):
+@pytest.mark.parametrize("columns", [60, 1000])
+def test_lists_every_exercise_with_its_whole_statement(capsys, monkeypatch, columns):
+    monkeypatch.setenv("COLUMNS", str(columns))
     assert consultar.main([]) == 0
-    lines = capsys.readouterr().out.splitlines()
-    assert [line.split()[0] for line in lines] == motor.query_keys()
+    out = capsys.readouterr().out
+    assert max(map(len, out.splitlines())) < columns
+    assert out.split() == " ".join(f"{key} {motor.statement(key)}" for key in motor.query_keys()).split()
 
 
 def test_shows_statement_result_and_algebra(capsys):
@@ -20,7 +25,7 @@ def test_shows_statement_result_and_algebra(capsys):
     out = capsys.readouterr().out
     assert "== proveedores/05" in out
     assert "(1 fila)" in out
-    assert "Álgebra relacional (unidad 4): 1 fila, igual que SQL" in out
+    assert "Álgebra relacional: 1 fila, igual que SQL" in out
 
 
 def test_shows_every_exercise_of_a_schema(capsys):

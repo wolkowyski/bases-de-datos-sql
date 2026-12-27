@@ -1,14 +1,11 @@
 """Unit 4 solutions in relational algebra, step by step.
 
-Each function follows the group's handwritten solution (entrega-2026, "Carpeta
-TP Unidad 4"), with the attribute names of the SQL schema: the handwritten
-idp, idpa and precio are sid, pid and cost here.
+Each function follows the steps of docs/unidad-4-algebra-relacional.md, with the
+names of the SQL schema.
 
-The functions marked "fixed" or "added" differ from the delivery; the reason is
-in their docstring and in doc/unidad-4-algebra-relacional.md.
-
-Exercise numbers follow the guide used in unit 5: 1.x is the suppliers schema
-and 2.x the flights schema, so tests can compare both units on the same data.
+Exercises 3 and 5 of unit 4 are exercises 1 and 2 of the SQL guide, so their
+functions take the numbers of the guide: 1.x is the suppliers schema and 2.x the
+flights schema. That way the tests compare both units on the same data.
 """
 from __future__ import annotations
 
@@ -44,8 +41,8 @@ def ej1_03(db: DB) -> Relation:
 def ej1_04(db: DB) -> Relation:
     """pi_sid(Catalog join red parts) intersection pi_sid(Catalog join green parts)
 
-    The projection has to happen before the intersection: intersecting the
-    joined tuples would compare whole rows, and a red row never equals a green one.
+    The projection goes before the intersection: a whole red row never equals a
+    green one.
     """
     a = db["Parts"].select(lambda t: t.color == "roja")
     b = db["Parts"].select(lambda t: t.color == "verde")
@@ -69,18 +66,14 @@ def ej1_06(db: DB) -> Relation:
 
 
 def ej1_07(db: DB) -> Relation:
-    """Added (the delivery skipped it):
-    pi_sid,pid(Catalog) / pi_pid(sigma_color='roja' or color='verde'(Parts))"""
+    """pi_sid,pid(Catalog) / pi_pid(sigma_color='roja' or color='verde'(Parts))"""
     a = db["Parts"].select(lambda t: t.color in ("roja", "verde")).project("pid")
     b = db["Catalog"].project("sid", "pid")
     return b / a
 
 
 def ej1_08(db: DB) -> Relation:
-    """(pi_sid,pid(Catalog) / red parts) union (pi_sid,pid(Catalog) / green parts)
-
-    The delivery numbers this one as 7.
-    """
+    """(pi_sid,pid(Catalog) / red parts) union (pi_sid,pid(Catalog) / green parts)"""
     catalog = db["Catalog"].project("sid", "pid")
     red = db["Parts"].select(lambda t: t.color == "roja").project("pid")
     green = db["Parts"].select(lambda t: t.color == "verde").project("pid")
@@ -105,20 +98,22 @@ def ej1_10(db: DB) -> Relation:
 
 
 def ej1_11(db: DB) -> Relation:
-    """Fixed: the delivery returned every part Yosemite Sham sells, not the
-    most expensive ones. Relational algebra has no MAX, but "most expensive"
-    is "not cheaper than another part of the same supplier":
+    """Relational algebra has no MAX, but "most expensive" is "not cheaper than
+    another part of the same supplier":
 
     Y  <- pi_pid,cost(Catalog join sigma_sname='Yosemite Sham'(Proveedores))
     Y1 <- rho(pid1, cost1)(Y); Y2 <- rho(pid2, cost2)(Y)
-    pi_pid(Y) - pi_pid1(Y1 join_{cost1 < cost2} Y2)
+    pi_pid(Y - pi_pid1,cost1(Y1 join_{cost1 < cost2} Y2))
+
+    The difference is between (pid, cost) pairs: if two suppliers have that
+    name, the same part can have two prices and only one of them is the highest.
     """
     ys = db["Proveedores"].select(lambda t: t.sname == "Yosemite Sham")
     y = db["Catalog"].join(ys).project("pid", "cost")
     y1 = y.rename("pid1", "cost1")
     y2 = y.rename("pid2", "cost2")
-    cheaper = y1.theta_join(y2, lambda t: t.cost1 < t.cost2).project("pid1")
-    return y.project("pid") - cheaper
+    cheaper = y1.theta_join(y2, lambda t: t.cost1 < t.cost2).project("pid1", "cost1")
+    return (y - cheaper).project("pid")
 
 
 def ej1_12(db: DB) -> Relation:
@@ -128,10 +123,47 @@ def ej1_12(db: DB) -> Relation:
     return a / b
 
 
+# ------------------------------------- exercise 4: what does each one compute?
+def _under_100(db: DB, color: str) -> Relation:
+    """sigma_color(Parts) join sigma_cost<100(Catalog) join Proveedores"""
+    parts = db["Parts"].select(lambda t: t.color == color)
+    catalog = db["Catalog"].select(lambda t: t.cost < 100)
+    return parts.join(catalog).join(db["Proveedores"])
+
+
+def ej4_a(db: DB) -> Relation:
+    """pi_sname(pi_sid(red parts join under 100) join Proveedores)"""
+    return _under_100(db, "roja").project("sid").join(db["Proveedores"]).project("sname")
+
+
+def ej4_b(db: DB) -> Relation:
+    """pi_sname(pi_sid(red parts join under 100 join Proveedores))
+
+    It fails: after pi_sid there is no sname to project.
+    """
+    return _under_100(db, "roja").project("sid").project("sname")
+
+
+def ej4_c(db: DB) -> Relation:
+    """The intersection of the names."""
+    return _under_100(db, "roja").project("sname") & _under_100(db, "verde").project("sname")
+
+
+def ej4_d(db: DB) -> Relation:
+    """The intersection of the sids."""
+    return _under_100(db, "roja").project("sid") & _under_100(db, "verde").project("sid")
+
+
+def ej4_e(db: DB) -> Relation:
+    """The intersection of the pairs (sid, sname), and then their names."""
+    red, green = (_under_100(db, color).project("sid", "sname") for color in ("roja", "verde"))
+    return (red & green).project("sname")
+
+
 # -------------------------------------------------------------------- flights
 def _is_boeing(t) -> bool:
-    # The handwritten solution writes aname = 'Boeing'. The sample data stores
-    # full model names, so the condition checks the manufacturer prefix.
+    # The expressions write aname = 'Boeing'. The sample data stores full model
+    # names, so the condition checks the manufacturer prefix.
     return t.aname.startswith("Boeing")
 
 
@@ -158,9 +190,8 @@ def ej2_c(db: DB) -> Relation:
 
 
 def ej2_d(db: DB) -> Relation:
-    """Fixed: the delivery divided by every employee earning over 100,000,
-    including non-pilots, and nobody can fly with them (Diego in the sample
-    data), so the result was always empty. The divisor must be the pilots.
+    """The divisor has only the pilots: with an employee who earns over 100,000 and
+    has no certification (Diego in the sample data) no flight would be left.
 
     A <- pi_eid(sigma_salary>100000(Empleados)) intersection pi_eid(Certificados)
     B <- Vuelos join_{distance <= cruisingrange} Avion
@@ -169,15 +200,6 @@ def ej2_d(db: DB) -> Relation:
     """
     pilots = db["Certificados"].project("eid")
     a = db["Empleados"].select(lambda t: t.salary > 100000).project("eid") & pilots
-    b = db["Vuelos"].theta_join(db["Avión"], lambda t: t.distance <= t.cruisingrange)
-    c = b.join(db["Certificados"])
-    d = c.project("flno", "eid")
-    return d / a
-
-
-def ej2_d_entrega(db: DB) -> Relation:
-    """The delivered version of 2.d, kept to show why it had to change."""
-    a = db["Empleados"].select(lambda t: t.salary > 100000).project("eid")
     b = db["Vuelos"].theta_join(db["Avión"], lambda t: t.distance <= t.cruisingrange)
     c = b.join(db["Certificados"])
     d = c.project("flno", "eid")
@@ -218,21 +240,23 @@ def ej2_g(db: DB) -> Relation:
     return b.project("eid") - _earns_less_than_someone(b)
 
 
-def ej2_i(db: DB) -> Relation:
-    """Added: the delivery says this one cannot be written in relational
-    algebra, but a fixed count can. "At least n aircraft" is n copies of
-    Certificados joined on the same eid with increasing aid, and "exactly 3"
-    is "at least 3" minus "at least 4".
-    """
-    def at_least(n: int) -> Relation:
-        copies = [db["Certificados"].rename(f"eid{k}", f"aid{k}") for k in range(n)]
-        r = copies[0]
-        for k in range(1, n):
-            r = r.theta_join(copies[k], lambda t, k=k: t[f"eid{k}"] == t[f"eid{k-1}"]
-                             and t[f"aid{k}"] > t[f"aid{k-1}"])
-        return r.project("eid0")
+def at_least(pairs: Relation, n: int) -> Relation:
+    """From pairs (who, what), those who appear with n different values or more.
 
-    return at_least(3) - at_least(4)
+    It takes n copies joined on the same who, with what in increasing order so
+    that each combination comes out once. The number n is fixed in the expression:
+    the algebra cannot compare against a count that depends on the data.
+    """
+    r = pairs.rename("who1", "what1")
+    for k in range(2, n + 1):
+        r = r.theta_join(pairs.rename(f"who{k}", f"what{k}"),
+                         lambda t, k=k: t[f"who{k}"] == t[f"who{k-1}"] and t[f"what{k}"] > t[f"what{k-1}"])
+    return r.project("who1").rename(pairs.attributes[0])
+
+
+def ej2_i(db: DB) -> Relation:
+    """at_least(Certificados, 3) - at_least(Certificados, 4)"""
+    return at_least(db["Certificados"], 3) - at_least(db["Certificados"], 4)
 
 
 SOLUTIONS = {
