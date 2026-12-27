@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/logo.svg" alt="Logo: el signo de la división hecho con las formas de un diagrama entidad-relación. La barra es una entidad llamada SQL y los dos puntos son sus atributos" width="170">
+<img src="docs/img/logo.svg" alt="Logo: una base de datos que dice SQL y, alrededor, seis fichas con los símbolos del álgebra relacional: proyección, selección, renombre, reunión, unión e intersección" width="170">
 
 # Bases de Datos: trabajos prácticos resueltos
 
@@ -36,7 +36,7 @@ Cada unidad tiene su página. Las consultas y las tablas corren en SQLite y en P
   <img src="docs/img/es/division-light.svg" alt="La división relacional paso a paso. Cinco proveedores venden algo; con dos partes rojas tendría que haber diez pares, y faltan cinco. A los proveedores 2, 4 y 5 les falta alguno. Los otros dos, 1 y 3, venden todas las partes rojas" width="100%">
 </picture>
 
-<sub>La división relacional, con los datos del ejercicio 1.6. Los proveedores recuadrados son la respuesta.</sub>
+<sub>La división relacional, con los datos del ejercicio 1.6. Los proveedores 1 y 3 tienen todos los pares: son la respuesta.</sub>
 
 </div>
 
