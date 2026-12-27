@@ -1,6 +1,6 @@
 """The same queries with a few more rows, chosen so that one wrong operator
 changes the answer: >= instead of >, a missing DISTINCT, a JOIN instead of a
-LEFT JOIN. The expected rows are worked out by hand from the statement.
+LEFT JOIN.
 """
 from contextlib import closing
 
@@ -23,6 +23,8 @@ CASES = [
      "INSERT INTO Catalog VALUES (3, 4, 999), (5, 7, 300)", SAME),
     ("proveedores/11", "a second Yosemite Sham sells the same part at a higher price",
      "INSERT INTO Proveedores VALUES (6, 'Yosemite Sham', 'Calle 2'); INSERT INTO Catalog VALUES (6, 2, 310)", [(2,)]),
+    ("proveedores/11", "a second Yosemite Sham sells the same part at the same price",
+     "INSERT INTO Proveedores VALUES (6, 'Yosemite Sham', 'Calle 2'); INSERT INTO Catalog VALUES (6, 2, 300)", SAME),
     ("proveedores/12", "a new supplier with nothing to sell leaves no part",
      "INSERT INTO Proveedores VALUES (6, 'Vacío', 'Calle 3')", []),
     # ----------------------------------------------------------------- vuelos
@@ -101,7 +103,7 @@ def test_edge_case(db, key, extra, rows):
 def test_dividing_by_an_empty_set(db):
     """With no red part, "every red part" is true for any supplier. Counting
     finds nobody, the algebra finds those who sell something and the double
-    negation, everybody. The README says so in its limits."""
+    negation, everybody. docs/unidad-4-algebra-relacional.md explains it."""
     extra = "UPDATE Parts SET color = 'azul'; INSERT INTO Proveedores VALUES (6, 'Vacío', 'Calle 3')"
     counting = motor.split_query("proveedores/06")[1]
     negation = """SELECT p.sid FROM Proveedores p WHERE NOT EXISTS (

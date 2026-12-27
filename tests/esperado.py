@@ -1,8 +1,8 @@
 """Expected result of every exercise on the sample data in sql/*/datos.sql.
 
-These were worked out by hand from the data, independently of the queries.
-Each result is a list of rows; order does not matter, but repeated rows do
-(a query that returns the same row twice fails).
+They come from reading the data, not from running the queries. Each result is a
+list of rows; order does not matter, but repeated rows do (a query that returns
+the same row twice fails).
 """
 
 ESPERADO = {
