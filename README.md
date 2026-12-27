@@ -4,9 +4,9 @@
 
 # Databases: solved coursework
 
-**8 entity-relationship diagrams, 36 relational algebra exercises and 39 SQL queries, solved and explained.**
+**The guides of six units, solved and explained: 18 entity-relationship models, relational algebra and 75 SQL queries.**
 
-Units 2, 4 and 5 of a databases course. The queries run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
+A databases course, unit by unit. The queries and the tables run on SQLite and on PostgreSQL,<br>and the relational algebra, on an evaluator written in Python.
 
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-windows-dark.svg"><img src="docs/img/en/download-windows-light.svg" alt="Install on Windows" height="46"></picture></a>
 <a href="#-installation"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/en/download-linux-dark.svg"><img src="docs/img/en/download-linux-light.svg" alt="Install on Linux" height="46"></picture></a>
@@ -42,11 +42,17 @@ Units 2, 4 and 5 of a databases course. The queries run on SQLite and on Postgre
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/what-dark.svg"><img src="docs/img/icons/what-light.svg" alt="" width="26" align="absmiddle"></picture> What is inside
 
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/how-dark.svg"><img src="docs/img/icons/how-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 2: the model | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/notes-dark.svg"><img src="docs/img/icons/notes-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 4: relational algebra | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="36" align="absmiddle"></picture><br>Unit 5: SQL |
-|:---:|:---:|:---:|
-| [Eight scenarios](docs/unidad-2-modelo-entidad-relacion.md) with their diagram, how to read it and the tables that come out of it. | [Five exercises, 36 items](docs/unidad-4-algebra-relacional.md), step by step and with the result of each expression. | [The 39 queries](docs/unidad-5-sql.md) of the guide, each one with its statement, its reasoning and its rows. |
+| Unit | | What it has |
+|:---:|---|---|
+| 1 | [Introduction to databases](docs/unidad-1-introduccion.md) | 9 questions: the levels of a database, the layers of a DBMS and transactions |
+| 2 | [Entity-relationship model](docs/unidad-2-modelo-entidad-relacion.md) | 18 scenarios with their diagram, how to read it and their tables in SQL |
+| 3 | [The relational model](docs/unidad-3-modelo-relacional.md) | 8 exercises on keys, and the rules to go from a diagram to the tables |
+| 4 | [Relational algebra](docs/unidad-4-algebra-relacional.md) | 36 exercises step by step, with the result of each expression |
+| 5 | [SQL](docs/unidad-5-sql.md) | 39 queries, each one with its reasoning and its rows |
+| 6 | [Storage and access to the data](docs/unidad-6-almacenamiento.md) | 12 questions: disks, files and indexes |
+| + | [Practice](docs/practica.md) | 36 more exercises on four new databases, in SQL and in algebra |
 
-The three units meet in the same data. This is exercise 1.1, from the diagram to the answer:
+Three of the units meet in the same data. This is exercise 1.1, from the diagram to the answer:
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/img/en/units-phone-dark.svg">
@@ -115,20 +121,17 @@ docker exec -it bd psql -U postgres
 
 Entities in blue, relationships in red and hierarchies in green. A thick line means that every element takes part, and the arrow with a 1, that it does so only once: each patient is registered by exactly one administrative employee.
 
-| No. | Scenario | What it has |
-|:---:|---|---|
-| 1 | [University](docs/unidad-2-modelo-entidad-relacion.md#1-universidad) | Teachers, courses and classrooms in one relationship among the three |
-| 2 | [Company](docs/unidad-2-modelo-entidad-relacion.md#2-empresa) | Employees who supervise others, their customers and their projects |
-| 3 | [Sales](docs/unidad-2-modelo-entidad-relacion.md#3-ventas) | Orders with their products, and the quantity in the relationship |
-| 4 | [Car dealer](docs/unidad-2-modelo-entidad-relacion.md#4-concesionaria) | Payments that only exist within a sale: a weak entity |
-| 5 | [Hospital](docs/unidad-2-modelo-entidad-relacion.md#5-hospital) | Doctors, nurses and administrative staff in a hierarchy |
-| 6 | [Faculty](docs/unidad-2-modelo-entidad-relacion.md#6-facultad) | Undergraduate and postgraduate courses, their teachers and their faculties |
-| 7 | [Faculty with exams](docs/unidad-2-modelo-entidad-relacion.md#7-facultad-con-evaluaciones) | The previous one, with students and their marks |
-| 10 | [Streaming platform](docs/unidad-2-modelo-entidad-relacion.md#10-plataforma-de-streaming) | Plans, devices, lists, films, and series with their episodes |
+| Page | Scenarios |
+|---|---|
+| **[The coursework](docs/unidad-2-modelo-entidad-relacion.md)** | [University](docs/unidad-2-modelo-entidad-relacion.md#1-universidad) · [Company](docs/unidad-2-modelo-entidad-relacion.md#2-empresa) · [Sales](docs/unidad-2-modelo-entidad-relacion.md#3-ventas) · [Car dealer](docs/unidad-2-modelo-entidad-relacion.md#4-concesionaria) · [Hospital](docs/unidad-2-modelo-entidad-relacion.md#5-hospital) · [Faculty](docs/unidad-2-modelo-entidad-relacion.md#6-facultad) · [Faculty with exams](docs/unidad-2-modelo-entidad-relacion.md#7-facultad-con-evaluaciones) · [Streaming](docs/unidad-2-modelo-entidad-relacion.md#10-plataforma-de-streaming) |
+| **[The guide](docs/unidad-2-guia.md)** | [Who teaches what](docs/unidad-2-guia.md#2-quién-dicta-qué) · [Research projects](docs/unidad-2-guia.md#3-proyectos-de-investigación) · [Employees and children](docs/unidad-2-guia.md#4-empleados-departamentos-e-hijos) · [Record label](docs/unidad-2-guia.md#5-una-discográfica) · [Airport](docs/unidad-2-guia.md#6-el-aeropuerto) · [Pharmacies](docs/unidad-2-guia.md#7-farmacias) · [Art gallery](docs/unidad-2-guia.md#8-una-galería-de-arte) |
+| **[Larger ones](docs/unidad-2-mas-escenarios.md)** | [Online bookshop](docs/unidad-2-mas-escenarios.md#una-librería-por-internet) · [Building administration](docs/unidad-2-mas-escenarios.md#una-administradora-de-consorcios) · [NGOs](docs/unidad-2-mas-escenarios.md#organizaciones-no-gubernamentales) |
+
+Each scenario ends in [an SQL file](sql/modelos) that creates its tables. The tests check that they reject what the scenario does not allow, such as paying with the card of someone else.
 
 ### Unit 4: how do you ask for "every"?
 
-*Suppliers that sell every red part* is a division, and SQL has no operator for it. Seven of the 39 exercises are like this. There are three ways to write them here.
+*Suppliers that sell every red part* is a division, and SQL has no operator for it. Several exercises are like this. There are three ways to write them here.
 
 **Counting.** The supplier sells as many red parts as there are:
 
@@ -174,11 +177,21 @@ The animation at the top follows that division step by step. The page of the uni
   <img src="docs/img/query-light.webp" alt="Terminal: consultar.py lists the exercises. Then vuelos/i and proveedores/06 show their statement, their SQL, the rows and the line that says that the relational algebra gives the same" width="100%">
 </picture>
 
-`consultar.py` shows the statement, the query and its rows. Twenty of the exercises are also solved in relational algebra, and it says whether both give the same. [Every query is explained](docs/unidad-5-sql.md) on the page of the unit, and is also [a file](sql) that you can change and run again.
+`consultar.py` shows the statement, the query and its rows. Half of the exercises are also solved in relational algebra, and it says whether both give the same. Every query is explained in [unit 5](docs/unidad-5-sql.md) or in [the practice](docs/practica.md).
+
+### Where is the SQL?
+
+Each query and each model is a text file that you can open, change and run again:
+
+| Folder | What it has |
+|---|---|
+| `sql/<schema>/consultas/` | 75 files, one for each query, with its statement at the top |
+| `sql/<schema>/esquema.sql` and `datos.sql` | The tables and the sample data of the eight schemas |
+| [`sql/modelos/`](sql/modelos) | 20 files with the tables of the scenarios of units 2 and 3 |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> The schemas
 
-The four of the SQL guide, in the same notation as unit 2. Each one has its sample data, chosen so that every question has an answer worth looking at.
+The four of the SQL guide, in the same notation as unit 2. Each one has its sample data, chosen so that every question has an answer worth looking at. [The four of the practice](docs/practica.md) are on their page.
 
 <details open>
 <summary><b>Suppliers and parts</b></summary>
@@ -258,7 +271,7 @@ Two relationships between the same entities. Working in a department is many to 
 |---|---|
 | [`motor.py`](motor.py) | Loads a schema with its data in SQLite, in memory, and runs a query |
 | [`algebra/relacional.py`](algebra/relacional.py) | The evaluator: a relation is a set of tuples with named attributes, and σ, π, ρ, ⋈, ×, ∪, ∩, − and ÷ are its operations |
-| [`algebra/unidad4.py`](algebra/unidad4.py) | The solutions of unit 4, one function each |
+| [`algebra/unidad4.py`](algebra/unidad4.py), [`practica.py`](algebra/practica.py) | The solutions, one function each |
 | [`consultar.py`](consultar.py) | The console |
 
 The evaluator works with sets, as in the theory. Rows are never repeated and their order does not matter. Each operation returns another relation, so they can be combined. The division is written with its definition, `π(R) − π((π(R) × S) − R)`, the one of the animation at the top.
@@ -268,8 +281,8 @@ The evaluator works with sets, as in the theory. Rows are never repeated and the
 
 | Command | What it shows |
 |---|---|
-| `py consultar.py` | The 39 exercises, with their statements |
-| `py consultar.py vuelos` | All the exercises of a schema: `proveedores`, `vuelos`, `universidad` or `empresa` |
+| `py consultar.py` | The 75 exercises, with their statements |
+| `py consultar.py vuelos` | All the exercises of a schema: `proveedores`, `vuelos`, `universidad`, `empresa`, `musica`, `futbol`, `facturacion` or `rrhh` |
 | `py consultar.py vuelos/d` | One exercise |
 
 On Linux, `python3` instead of `py`. It ends with code 1 if the exercise does not exist.
@@ -307,19 +320,19 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
-That runs the 210 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, and that the pages of the units show what the code gives. With the variable `PG_DSN` they are 285, because the queries also run on PostgreSQL:
+That runs the 449 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, the constraints of the models, and that the pages show what the code gives. With the variable `PG_DSN` they are 645, because the SQL also runs on PostgreSQL:
 
 ```bash
 docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19
 PG_DSN=postgresql://postgres:bd@127.0.0.1:55432/postgres python3 -m pytest
 ```
 
-In PowerShell, write `$env:PG_DSN = "postgresql://…"` first and then `py -m pytest`. Use an empty database: the tests delete and create the schemas `proveedores`, `vuelos`, `universidad` and `empresa`. GitHub Actions runs them with each change, on Linux with PostgreSQL 17 and 19, and on Windows with SQLite.
+In PowerShell, write `$env:PG_DSN = "postgresql://…"` first and then `py -m pytest`. Use an empty database: the tests delete and create a schema with the name of each folder of `sql/`. GitHub Actions runs them with each change, on Linux with PostgreSQL 17 and 19, and on Windows with SQLite.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/report-dark.svg"><img src="docs/img/icons/report-light.svg" alt="" width="26" align="absmiddle"></picture> The group
 
-Group 20 made it for *Bases de Datos* (Databases), Information Systems Engineering, UTN Facultad Regional Resistencia, 2026. We are Ulises Benjamín Aguirre, Gustavo Félix Fernández Calvi, Lautaro Adrián Gómez Basto, Guillermo Claudio Emmanuel Husak, José Andrés Markiewicz and [Braian Leonel Wolkowyski](https://github.com/wolkowyski).
+Group 20 did the coursework of units 2, 4 and 5 for *Bases de Datos* (Databases), Information Systems Engineering, UTN Facultad Regional Resistencia, 2026. We are Ulises Benjamín Aguirre, Gustavo Félix Fernández Calvi, Lautaro Adrián Gómez Basto, Guillermo Claudio Emmanuel Husak, José Andrés Markiewicz and [Braian Leonel Wolkowyski](https://github.com/wolkowyski), who added the other guides and the practice afterwards.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/license-dark.svg"><img src="docs/img/icons/license-light.svg" alt="" width="26" align="absmiddle"></picture> License
 
-[MIT](LICENSE) © 2026 the six members of Group 20. It does not cover the [SQL guide](docs/consigna/Guia_TP_SQL.pdf), which belongs to the course. The schemas and the statements come from chapters 4 and 5 of *Database Management Systems*, by Ramakrishnan and Gehrke. The sample data is ours.
+[MIT](LICENSE) © 2026 the six members of Group 20. It does not cover the [SQL guide](docs/consigna/Guia_TP_SQL.pdf), which belongs to the course. The statements come from the guides of the course and, most of them, from *Database Management Systems*, by Ramakrishnan and Gehrke. The sample data is ours.

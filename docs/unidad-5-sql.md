@@ -68,7 +68,7 @@ Un proveedor vende muchas partes y una parte la venden muchos proveedores. El pr
 
 - **Proveedores**(<ins>sid</ins>, sname, address)
 - **Parts**(<ins>pid</ins>, pname, color)
-- **Catalog**(<ins>*sid* → Proveedores, *pid* → Parts</ins>, cost)
+- **Catalog**(<ins>sid, pid</ins>, cost) · sid → Proveedores, pid → Parts
 
 [`esquema.sql`](../sql/proveedores/esquema.sql) · [`datos.sql`](../sql/proveedores/datos.sql)
 
@@ -488,7 +488,7 @@ Un piloto es un empleado con al menos una certificación. `Vuelos` no tiene vín
 - **Vuelos**(<ins>flno</ins>, from, to, distance, departs, arrives)
 - **Avión**(<ins>aid</ins>, aname, cruisingrange)
 - **Empleados**(<ins>eid</ins>, ename, salary)
-- **Certificados**(<ins>*eid* → Empleados, *aid* → Avión</ins>)
+- **Certificados**(<ins>eid, aid</ins>) · eid → Empleados, aid → Avión
 
 [`esquema.sql`](../sql/vuelos/esquema.sql) · [`datos.sql`](../sql/vuelos/datos.sql)
 
@@ -819,9 +819,9 @@ FROM Empleados;
 Cada clase la dicta exactamente un profesor, así que `Dicta` no necesita una tabla: es la columna `fid` de `Class`.
 
 - **Student**(<ins>snum</ins>, sname, major, level, age)
-- **Class**(<ins>name</ins>, meets_at, room, *fid* → Faculty)
-- **Inscripto**(<ins>*snum* → Student, *cname* → Class</ins>)
 - **Faculty**(<ins>fid</ins>, fname, deptid)
+- **Class**(<ins>name</ins>, meets_at, room, fid) · fid → Faculty
+- **Inscripto**(<ins>snum, cname</ins>) · snum → Student, cname → Class
 
 [`esquema.sql`](../sql/universidad/esquema.sql) · [`datos.sql`](../sql/universidad/datos.sql)
 
@@ -1198,8 +1198,8 @@ WHERE c1.cantidad = (
 Dos vínculos entre las mismas entidades. Trabajar en un departamento es de muchos a muchos, con un porcentaje del tiempo. Cada departamento tiene un solo gerente, y por eso alcanza con la columna `managerid`.
 
 - **Emp**(<ins>eid</ins>, ename, age, salary)
-- **Works**(<ins>*eid* → Emp, *did* → Dept</ins>, pct_time)
-- **Dept**(<ins>did</ins>, dname, budget, *managerid* → Emp)
+- **Dept**(<ins>did</ins>, dname, budget, managerid) · managerid → Emp
+- **Works**(<ins>eid, did</ins>, pct_time) · eid → Emp, did → Dept
 
 [`esquema.sql`](../sql/empresa/esquema.sql) · [`datos.sql`](../sql/empresa/datos.sql)
 

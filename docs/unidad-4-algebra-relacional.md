@@ -660,8 +660,8 @@ F &\leftarrow T \bowtie_{eid_3 = eid_4 \,\land\, aid_3 < aid_4} C_4 \\
 ```
 
 ```text
- eid1
- ----
+ eid
+ ---
  2
  (1 fila)
 ```
