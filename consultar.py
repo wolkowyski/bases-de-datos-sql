@@ -11,7 +11,7 @@ from __future__ import annotations
 import sys
 from contextlib import closing
 from shutil import get_terminal_size
-from textwrap import shorten
+from textwrap import fill
 
 import motor
 from algebra.unidad4 import SOLUTIONS
@@ -59,10 +59,10 @@ def main(args: list[str]) -> int:
         stream.reconfigure(encoding="utf-8")
     keys = motor.query_keys()
     if not args:
-        # One line per exercise: what does not fit in the terminal is cut at a word.
-        width = max(20, get_terminal_size((108, 24)).columns - 18)
+        # Long statements go on under their own column. Without a terminal, one line each.
+        width = max(40, get_terminal_size((1000, 24)).columns - 1)
         for key in keys:
-            print(f"{key:16} {shorten(motor.statement(key), width, placeholder='…')}")
+            print(fill(motor.statement(key), width, initial_indent=f"{key:16} ", subsequent_indent=" " * 17))
         return 0
     selected = [k for k in keys if k == args[0] or k.split("/")[0] == args[0]]
     if not selected:

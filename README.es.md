@@ -267,7 +267,7 @@ El evaluador trabaja con conjuntos, como en la teoría. Las filas nunca se repit
 
 | Comando | Qué muestra |
 |---|---|
-| `py consultar.py` | Los 39 ejercicios, uno por línea |
+| `py consultar.py` | Los 39 ejercicios, con sus enunciados |
 | `py consultar.py vuelos` | Todos los ejercicios de un esquema: `proveedores`, `vuelos`, `universidad` o `empresa` |
 | `py consultar.py vuelos/d` | Un ejercicio |
 

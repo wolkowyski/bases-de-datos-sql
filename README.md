@@ -267,7 +267,7 @@ The evaluator works with sets, as in the theory. Rows are never repeated and the
 
 | Command | What it shows |
 |---|---|
-| `py consultar.py` | The 39 exercises, one per line |
+| `py consultar.py` | The 39 exercises, with their statements |
 | `py consultar.py vuelos` | All the exercises of a schema: `proveedores`, `vuelos`, `universidad` or `empresa` |
 | `py consultar.py vuelos/d` | One exercise |
 
