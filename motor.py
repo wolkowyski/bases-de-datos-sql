@@ -13,7 +13,8 @@ from algebra.relacional import Relation
 
 ROOT = Path(__file__).resolve().parent
 SQL_DIR = ROOT / "sql"
-DOMAINS = ("proveedores", "vuelos", "universidad", "empresa")
+DOMAINS = ("proveedores", "vuelos", "universidad", "empresa",
+           "musica", "futbol", "facturacion", "rrhh")
 
 
 def setup_script(domain: str) -> str:
@@ -21,6 +22,15 @@ def setup_script(domain: str) -> str:
     folder = SQL_DIR / domain
     return "\n".join((folder / f).read_text(encoding="utf-8")
                      for f in ("esquema.sql", "datos.sql"))
+
+
+def models() -> list[str]:
+    """The files of sql/modelos: the tables of each scenario of units 2 and 3."""
+    return [p.stem for p in sorted((SQL_DIR / "modelos").glob("*.sql"))]
+
+
+def model_script(name: str) -> str:
+    return (SQL_DIR / "modelos" / f"{name}.sql").read_text(encoding="utf-8")
 
 
 def query_keys() -> list[str]:

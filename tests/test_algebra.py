@@ -1,20 +1,19 @@
-"""Checks the unit 4 relational algebra against the unit 5 expected results,
-on the same sample data."""
+"""Checks the relational algebra against the expected results of the queries, on
+the same sample data."""
 from contextlib import closing
 
 import pytest
 
 import motor
-from algebra import unidad4
+from algebra import SOLUTIONS, unidad4
 from algebra.relacional import Relation
-from algebra.unidad4 import SOLUTIONS
 from esperado import ESPERADO
 
 
 @pytest.fixture(scope="module")
 def dbs():
     result = {}
-    for domain in ("proveedores", "vuelos"):
+    for domain in {key.split("/")[0] for key in SOLUTIONS}:
         with closing(motor.sqlite_connection(domain)) as conn:
             result[domain] = motor.relations(conn)
     return result

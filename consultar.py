@@ -14,7 +14,7 @@ from shutil import get_terminal_size
 from textwrap import fill
 
 import motor
-from algebra.unidad4 import SOLUTIONS
+from algebra import SOLUTIONS
 
 
 def sort_key(row: tuple) -> tuple:
@@ -27,8 +27,10 @@ def count_rows(n: int) -> str:
     return f"{n} {'fila' if n == 1 else 'filas'}"
 
 
-def table(columns: list[str], rows: list[tuple]) -> str:
-    cells = [[str(v) for v in r] for r in sorted(map(motor.normalize, rows), key=sort_key)]
+def table(columns: list[str], rows: list[tuple], ordered: bool = False) -> str:
+    """The rows as text. They are sorted, unless the query already gives them in order."""
+    rows = list(map(motor.normalize, rows))
+    cells = [["NULL" if v is None else str(v) for v in r] for r in (rows if ordered else sorted(rows, key=sort_key))]
     widths = [max([len(c)] + [len(r[i]) for r in cells]) for i, c in enumerate(columns)]
     line = "-+-".join("-" * w for w in widths)
 
@@ -45,11 +47,11 @@ def show(key: str) -> None:
     print(f"== {key}\n{text}\n\n{sql}\n")
     with closing(motor.sqlite_connection(key.split("/")[0])) as conn:
         columns, rows = motor.run(conn, sql)
-        print(table(columns, rows))
+        print(table(columns, rows, ordered="ORDER BY" in sql))
         if key in SOLUTIONS:
             rel = SOLUTIONS[key](motor.relations(conn))
             same = set(map(motor.normalize, rows)) == set(map(motor.normalize, rel.rows))
-            print(f"\n Álgebra relacional (unidad 4): {count_rows(len(rel))}, "
+            print(f"\n Álgebra relacional: {count_rows(len(rel))}, "
                   f"{'igual que SQL' if same else 'DISTINTO de SQL'}")
     print()
 

@@ -25,7 +25,7 @@ def test_shows_statement_result_and_algebra(capsys):
     out = capsys.readouterr().out
     assert "== proveedores/05" in out
     assert "(1 fila)" in out
-    assert "Álgebra relacional (unidad 4): 1 fila, igual que SQL" in out
+    assert "Álgebra relacional: 1 fila, igual que SQL" in out
 
 
 def test_shows_every_exercise_of_a_schema(capsys):

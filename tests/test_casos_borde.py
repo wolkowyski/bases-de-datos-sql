@@ -7,9 +7,9 @@ from contextlib import closing
 import pytest
 
 import motor
-from algebra.unidad4 import SOLUTIONS
+from algebra import SOLUTIONS
 from esperado import ESPERADO
-from test_consultas import as_bag
+from test_consultas import as_bag, query
 
 SAME = "same as with the sample data"
 
@@ -87,13 +87,95 @@ CASES = [
      [("Laura",), ("Paula",), ("Nora",)]),
     ("empresa/f", "one department under 1,000,000 rules the manager out",
      "INSERT INTO Dept VALUES (6, 'Legales', 800000, 3), (7, 'Prensa', 2000000, 3)", SAME),
+    # ----------------------------------------------------------------- musica
+    ("musica/01", "an M that is not the first letter",
+     "INSERT INTO Cancion VALUES (12, 'La Marea', 1, 'Folklore', 200, NULL, 'X')", SAME),
+    ("musica/02", "nobody played anything", "DELETE FROM Reproduccion", [(0,)]),
+    ("musica/04", "a tie in the third place is decided by the title",
+     """INSERT INTO Reproduccion VALUES (18, 1, 11, '2025-08-01 10:00:00', NULL, 1),
+                                        (19, 1, 11, '2025-08-01 11:00:00', NULL, 1),
+                                        (20, 1, 11, '2025-08-01 12:00:00', NULL, 1)""",
+     [("Madrugada", 4), ("Marea", 4), ("Barro", 3)]),
+    ("musica/08", "every song has the same length", "UPDATE Cancion SET duracion_seg = 200", []),
+    ("musica/10", "exactly the average is not more than it",
+     "DELETE FROM Usuario WHERE id_usuario > 2; DELETE FROM Reproduccion WHERE id_reproduccion IN (3, 14)", []),
+    ("musica/10", "two users with the same name are not added up",
+     """UPDATE Usuario SET nombre = 'Darío' WHERE id_usuario = 5;
+        INSERT INTO Reproduccion VALUES (18, 5, 1, '2025-08-01 10:00:00', NULL, 1)""",
+     SAME),
+    # ----------------------------------------------------------------- futbol
+    ("futbol/01", "he left after ten years, so it is not his current team",
+     "INSERT INTO Dirigio VALUES ('Juárez', 2, 1985, 10)", SAME),
+    ("futbol/01", "he has been coaching two teams since then",
+     "INSERT INTO Dirigio VALUES ('Luna', 1, 2010, NULL)", SAME),
+    ("futbol/02", "two long stays in Deportivo Cali", "INSERT INTO JugoEn VALUES (1, 2, 1999, 5)", SAME),
+    ("futbol/02", "a long stay in another team of the same city",
+     "INSERT INTO JugoEn VALUES (2, 7, 1999, 8)", SAME),
+    ("futbol/02", "exactly four years in the current team",
+     "INSERT INTO JugoEn VALUES (1, 6, 2015, NULL)", SAME),
+    ("futbol/03", "a team whose only coach never went to Bogotá",
+     """INSERT INTO Equipo VALUES (7, 'Pasto', 'Volcán'); INSERT INTO Entrenador VALUES ('Mora', '1', 'x');
+        INSERT INTO Dirigio VALUES ('Mora', 7, 2010, 3); INSERT INTO JugoEn VALUES (7, 6, 2010, 3)""", SAME),
+    ("futbol/04", "two players are the oldest", "UPDATE Jugador SET edad = 38 WHERE noJugador = 4",
+     [("Ibarra",), ("Juárez",), ("Luna",)]),
+    ("futbol/05", "another player with the same name does not add his teams",
+     "UPDATE Jugador SET nombre = 'Gómez' WHERE noJugador = 4", SAME),
+    ("futbol/06", "he played for América and also for another team",
+     "INSERT INTO JugoEn VALUES (2, 6, 2001, 1), (3, 6, 2002, 1)",
+     [("Benítez",), ("Cardozo",), ("Escobar",), ("Gómez",)]),
+    ("futbol/07", "a new team where nobody was", "INSERT INTO Equipo VALUES (7, 'Pasto', 'Volcán')", []),
+    ("futbol/07", "a player and a coach with the same name, both in every team",
+     "UPDATE Jugador SET nombre = 'Ibarra' WHERE noJugador = 1", [("Ibarra",)]),
+    ("futbol/08", "one more season takes him over ten", "INSERT INTO Dirigio VALUES ('Juárez', 1, 2015, 1)",
+     [("Ibarra", 7), ("Juárez", 7), ("Krause", 11)]),
+    ("futbol/09", "a new team in Costa Sur", "INSERT INTO Equipo VALUES (7, 'Costa Sur', 'Faro')", []),
+    ("futbol/10", "a club without players has the fewest",
+     "INSERT INTO Equipo VALUES (7, 'Pasto', 'Volcán')", [("Volcán", 0)]),
+    # ------------------------------------------------------------ facturacion
+    ("facturacion/01", "two invoices for the same customer",
+     "INSERT INTO Facturas VALUES (50, '2020-01-01', 1, 2, 11, 0)", SAME),
+    ("facturacion/02", "a town with a customer and no seller",
+     "INSERT INTO Pueblos VALUES (5, 'Quitilipi', 1); INSERT INTO Clientes VALUES (5, 'Kiosco', 'x', 'x', 5)", SAME),
+    ("facturacion/03", "a tenth sale of the hinge, on the last day",
+     "INSERT INTO Lineas_fac VALUES (34, 2, 1, 2, 900, 0)",
+     [(1, "Candado"), (2, "Bisagra")]),
+    ("facturacion/03", "ten sales, but one is from August",
+     """INSERT INTO Facturas VALUES (50, '2020-08-01', 1, 2, 21, 0);
+        INSERT INTO Lineas_fac VALUES (50, 1, 1, 2, 900, 0)""", SAME),
+    ("facturacion/04", "the sale of December makes the twelve",
+     "INSERT INTO Facturas VALUES (50, '2019-12-31', 1, 3, 21, 0)",
+     [("Hugo",), ("Inés",)]),
+    ("facturacion/04", "two sales in the same month",
+     "INSERT INTO Facturas VALUES (50, '2019-01-20', 1, 2, 21, 0)", SAME),
+    ("facturacion/05", "no discounts at all", "UPDATE Lineas_fac SET dto = 0", []),
+    ("facturacion/06", "there are no invoices", "DELETE FROM Facturas", [(None,)]),
+    ("facturacion/08", "a new town in Chaco without sellers", "INSERT INTO Pueblos VALUES (5, 'Quitilipi', 1)", []),
+    ("facturacion/08", "a new town in Misiones changes nothing", "INSERT INTO Pueblos VALUES (5, 'Eldorado', 3)", SAME),
+    # ------------------------------------------------------------------- rrhh
+    ("rrhh/a", "she worked in Innovación Productiva and never in I+D",
+     "INSERT INTO TrabajanEn VALUES (3, 2, '2008-01-01', '2009-12-31')", SAME),
+    ("rrhh/b", "large budgets without a manager",
+     "UPDATE Departamentos SET presupuesto = 20000000 WHERE idadm IS NULL", SAME),
+    ("rrhh/c", "departments without a manager are not one large manager",
+     "INSERT INTO Departamentos VALUES (9, 'Obras', 90000000, NULL)", SAME),
+    ("rrhh/d", "a total of exactly 15 million", "INSERT INTO Departamentos VALUES (9, 'Obras', 5000000, 4)", SAME),
+    ("rrhh/e", "a new department where nobody worked", "INSERT INTO Departamentos VALUES (9, 'Obras', 1, NULL)", []),
+    ("rrhh/f", "a budget of exactly 15 million is not under it",
+     "INSERT INTO Departamentos VALUES (9, 'Obras', 15000000, 5)", SAME),
+    ("rrhh/f", "one budget under 15 million is enough, the other one can be larger",
+     "INSERT INTO Departamentos VALUES (9, 'Obras', 20000000, 1)", SAME),
+    ("rrhh/g", "he started twice in Ventas in the same months",
+     "INSERT INTO TrabajanEn VALUES (2, 3, '2020-02-01', '2020-03-01')", SAME),
+    ("rrhh/h", "two departments with the same name are not one",
+     "INSERT INTO Departamentos VALUES (9, 'Archivo', 3000000, NULL)",
+     [("Archivo", 3000000, 600000), ("Archivo", 3000000, None), ("Museo", 1000000, None)]),
 ]
 
 
 @pytest.mark.parametrize("key, extra, rows", [pytest.param(k, e, r, id=f"{k}: {why}") for k, why, e, r in CASES])
 def test_edge_case(db, key, extra, rows):
     expected = as_bag(ESPERADO[key] if rows is SAME else rows)
-    assert as_bag(db.run(key.split("/")[0], motor.split_query(key)[1], extra)) == expected
+    assert as_bag(db.run(key.split("/")[0], query(key), extra)) == expected
     if key in SOLUTIONS:
         with closing(motor.sqlite_connection(key.split("/")[0])) as conn:
             conn.executescript(extra)

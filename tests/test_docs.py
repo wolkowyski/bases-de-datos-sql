@@ -6,7 +6,7 @@ import pytest
 
 import consultar
 import motor
-from algebra.unidad4 import SOLUTIONS
+from algebra import SOLUTIONS
 from test_consultas import as_bag
 
 

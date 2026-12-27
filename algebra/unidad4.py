@@ -240,20 +240,23 @@ def ej2_g(db: DB) -> Relation:
     return b.project("eid") - _earns_less_than_someone(b)
 
 
-def ej2_i(db: DB) -> Relation:
-    """A fixed count can be written: "at least n aircraft" is n copies of
-    Certificados joined on the same eid with increasing aid, and "exactly 3" is
-    "at least 3" minus "at least 4".
-    """
-    def at_least(n: int) -> Relation:
-        copies = [db["Certificados"].rename(f"eid{k}", f"aid{k}") for k in range(1, n + 1)]
-        r = copies[0]
-        for k in range(2, n + 1):
-            r = r.theta_join(copies[k - 1], lambda t, k=k: t[f"eid{k}"] == t[f"eid{k-1}"]
-                             and t[f"aid{k}"] > t[f"aid{k-1}"])
-        return r.project("eid1")
+def at_least(pairs: Relation, n: int) -> Relation:
+    """From pairs (who, what), those who appear with n different values or more.
 
-    return at_least(3) - at_least(4)
+    It takes n copies joined on the same who, with what in increasing order so
+    that each combination comes out once. The number n is fixed in the expression:
+    the algebra cannot compare against a count that depends on the data.
+    """
+    r = pairs.rename("who1", "what1")
+    for k in range(2, n + 1):
+        r = r.theta_join(pairs.rename(f"who{k}", f"what{k}"),
+                         lambda t, k=k: t[f"who{k}"] == t[f"who{k-1}"] and t[f"what{k}"] > t[f"what{k-1}"])
+    return r.project("who1").rename(pairs.attributes[0])
+
+
+def ej2_i(db: DB) -> Relation:
+    """at_least(Certificados, 3) - at_least(Certificados, 4)"""
+    return at_least(db["Certificados"], 3) - at_least(db["Certificados"], 4)
 
 
 SOLUTIONS = {
