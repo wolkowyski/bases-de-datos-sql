@@ -46,7 +46,7 @@ Cada unidad tiene su página. Las consultas y las tablas corren en SQLite y en P
 |:---:|---|---|
 | 1 | [Introducción a las bases de datos](docs/unidad-1-introduccion.md) | 9 preguntas: los niveles de una base, las capas de un SGBD y las transacciones |
 | 2 | [Modelo entidad-relación](docs/unidad-2-modelo-entidad-relacion.md) | 18 escenarios con su diagrama, cómo se lee y sus tablas en SQL |
-| 3 | [El modelo relacional](docs/unidad-3-modelo-relacional.md) | 8 ejercicios sobre claves, y las reglas para pasar de un diagrama a las tablas |
+| 3 | [El modelo relacional](docs/unidad-3-modelo-relacional.md) | 8 ejercicios sobre claves, las reglas para pasar de un diagrama a las tablas, y la [normalización](docs/unidad-3-normalizacion.md) en cuatro ejemplos |
 | 4 | [Álgebra relacional](docs/unidad-4-algebra-relacional.md) | 36 ejercicios paso a paso, con el resultado de cada expresión |
 | 5 | [SQL](docs/unidad-5-sql.md) | 39 consultas, cada una con cómo se piensa y sus filas |
 | 6 | [Almacenamiento y acceso a los datos](docs/unidad-6-almacenamiento.md) | 12 preguntas: discos, archivos e índices |
@@ -185,7 +185,7 @@ Cada consulta y cada modelo es un archivo de texto que podés abrir, cambiar y v
 |---|---|
 | `sql/<esquema>/consultas/` | 75 archivos, uno por consulta, con su enunciado arriba |
 | `sql/<esquema>/esquema.sql` y `datos.sql` | Las tablas y los datos de prueba de los ocho esquemas |
-| [`sql/modelos/`](sql/modelos) | 20 archivos con las tablas de los escenarios de las unidades 2 y 3 |
+| [`sql/modelos/`](sql/modelos) | 24 archivos: las tablas de los escenarios de las unidades 2 y 3, y los cuatro ejemplos de normalización |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> Los esquemas
 
@@ -318,7 +318,7 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
-Eso corre las 449 pruebas de SQLite, en menos de un segundo: los resultados de cada ejercicio, casos borde como empates y tablas vacías, las restricciones de los modelos, y que las páginas muestren lo que da el código. Con la variable `PG_DSN` son 645, porque el SQL corre también en PostgreSQL:
+Eso corre las 464 pruebas de SQLite, en menos de un segundo: los resultados de cada ejercicio, casos borde como empates y tablas vacías, las restricciones de los modelos, y que las páginas muestren lo que da el código. Con la variable `PG_DSN` son 675, porque el SQL corre también en PostgreSQL:
 
 ```bash
 docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19

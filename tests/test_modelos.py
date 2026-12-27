@@ -94,6 +94,11 @@ REJECTED = [
      """INSERT INTO Courses VALUES ('A', 'Redes', 5), ('B', 'Datos', 5);
         INSERT INTO Rooms VALUES (1, 'Calle 1', 30); INSERT INTO Meets_In VALUES ('A', 1, 'Lun 8');""",
      "INSERT INTO Meets_In VALUES ('B', 1, 'Lun 8')"),
+    ("normalizacion-1-notas", "a postal code with two towns", "", "INSERT INTO Localidades VALUES (3500, 'Fontana')"),
+    ("normalizacion-2-proyectos", "third form: two employees with the same task in a project", "",
+     "INSERT INTO Asignacion VALUES ('P1', 'Análisis', 'Ríos')"),
+    ("normalizacion-2-proyectos", "Boyce-Codd: an employee with two specialties", "",
+     "INSERT INTO Especialidad VALUES ('Vera', 'Diseño')"),
 ]
 
 
@@ -126,6 +131,9 @@ ACCEPTED = [
         INSERT INTO Disciplinas VALUES ('Tenis', 50); INSERT INTO Practican VALUES (1, 'Ema', 'Tenis');
         UPDATE Empleados SET dni = 2;""",
      "SELECT padre FROM Practican", [(2,)]),
+    ("normalizacion-2-proyectos", "Boyce-Codd does not control who else has that task",
+     "INSERT INTO Participa VALUES ('P1', 'Ríos');",
+     "SELECT COUNT(*) FROM Participa NATURAL JOIN Especialidad WHERE proyecto = 'P1' AND tarea = 'Análisis'", [(2,)]),
 ]
 
 
@@ -133,3 +141,11 @@ ACCEPTED = [
                          [pytest.param(n, s, q, r, id=f"{n}: {why}") for n, why, s, q, r in ACCEPTED])
 def test_constraint_accepts(db, name, script, sql, rows):
     assert db.model(name, script, sql) == rows
+
+
+@pytest.mark.parametrize("two, extra", [("Trabaja_con NATURAL JOIN Trata", ("Sosa", "Sur", "rodilla")),
+                                        ("Trabaja_con NATURAL JOIN Cubre", ("Paz", "Norte", "columna")),
+                                        ("Trata NATURAL JOIN Cubre", ("Ríos", "Norte", "columna"))])
+def test_fifth_normal_form_needs_the_three_tables(db, two, extra):
+    sql = f"SELECT profesional, obra_social, lesion FROM {two} EXCEPT SELECT * FROM Atiende"
+    assert db.model("normalizacion-4-consultorios", "", sql) == [extra]

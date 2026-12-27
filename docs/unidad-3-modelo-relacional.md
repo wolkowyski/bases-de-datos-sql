@@ -1,6 +1,6 @@
 # Unidad 3: el modelo relacional
 
-Los ocho ejercicios de la guía, las reglas para pasar de un diagrama a las tablas y un esquema más escrito en SQL.
+Los ocho ejercicios de la guía, las reglas para pasar de un diagrama a las tablas y un esquema más escrito en SQL. Sigue en [normalización](unidad-3-normalizacion.md).
 
 - [1. Los términos del modelo](#1-los-términos-del-modelo)
 - [2. Tuplas distintas](#2-tuplas-distintas)

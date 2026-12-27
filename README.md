@@ -46,7 +46,7 @@ Each unit has its page. The queries and the tables run on SQLite and on PostgreS
 |:---:|---|---|
 | 1 | [Introduction to databases](docs/unidad-1-introduccion.md) | 9 questions: the levels of a database, the layers of a DBMS and transactions |
 | 2 | [Entity-relationship model](docs/unidad-2-modelo-entidad-relacion.md) | 18 scenarios with their diagram, how to read it and their tables in SQL |
-| 3 | [The relational model](docs/unidad-3-modelo-relacional.md) | 8 exercises on keys, and the rules to go from a diagram to the tables |
+| 3 | [The relational model](docs/unidad-3-modelo-relacional.md) | 8 exercises on keys, the rules to go from a diagram to the tables, and [normalization](docs/unidad-3-normalizacion.md) in four examples |
 | 4 | [Relational algebra](docs/unidad-4-algebra-relacional.md) | 36 exercises step by step, with the result of each expression |
 | 5 | [SQL](docs/unidad-5-sql.md) | 39 queries, each one with its reasoning and its rows |
 | 6 | [Storage and access to the data](docs/unidad-6-almacenamiento.md) | 12 questions: disks, files and indexes |
@@ -187,7 +187,7 @@ Each query and each model is a text file that you can open, change and run again
 |---|---|
 | `sql/<schema>/consultas/` | 75 files, one for each query, with its statement at the top |
 | `sql/<schema>/esquema.sql` and `datos.sql` | The tables and the sample data of the eight schemas |
-| [`sql/modelos/`](sql/modelos) | 20 files with the tables of the scenarios of units 2 and 3 |
+| [`sql/modelos/`](sql/modelos) | 24 files: the tables of the scenarios of units 2 and 3, and the four examples of normalization |
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/icons/csv-dark.svg"><img src="docs/img/icons/csv-light.svg" alt="" width="26" align="absmiddle"></picture> The schemas
 
@@ -320,7 +320,7 @@ python3 -m pytest
 python3 -m ruff check .
 ```
 
-That runs the 449 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, the constraints of the models, and that the pages show what the code gives. With the variable `PG_DSN` they are 645, because the SQL also runs on PostgreSQL:
+That runs the 464 tests of SQLite, in less than a second: the results of every exercise, edge cases such as ties and empty tables, the constraints of the models, and that the pages show what the code gives. With the variable `PG_DSN` they are 675, because the SQL also runs on PostgreSQL:
 
 ```bash
 docker run -d --rm --name bd-tests -e POSTGRES_PASSWORD=bd -p 127.0.0.1:55432:5432 postgres:19
